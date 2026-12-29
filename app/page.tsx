@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { routes } from "@/content/routes";
+import CheonanPage from "./cheonan/page";
 
 /*
   "/" 는 이번 범위가 아니다. 기존 사이트의 "/"를 임의로 재구성하지 않고,
@@ -8,6 +9,8 @@ import { routes } from "@/content/routes";
 export const metadata = { robots: { index: false, follow: false } };
 
 export default function Home() {
+  // GitHub Pages 미리보기는 저장소 주소(/cheonan/) 자체가 천안 페이지다
+  if (process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1") return <CheonanPage />;
   return (
     <main className="app-column min-h-dvh bg-page px-6 py-12">
       <h1 className="text-xl font-bold">개발용 경로 목록</h1>

@@ -161,3 +161,12 @@ export const form = {
     fallback: "입력 내용을 확인해 주세요.",
   } as Record<string, string>,
 };
+
+/* ───────── 스타일 비교 버튼 (넓은 화면에서만 보임, 스타일이 정해지면 삭제) ───────── */
+export const styleSwitch = {
+  title: "스타일 비교",
+  items: [
+    { id: "1", name: "스타일 1", note: "기존 페이지" },
+    { id: "2", name: "스타일 2", note: "새로운 스타일" },
+  ] as { id: "1" | "2"; name: string; note: string }[],
+};

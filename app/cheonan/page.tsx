@@ -21,6 +21,8 @@ import { Reasons } from "@/components/sections/cheonan/07-Reasons";
 import { ConsultationBottom } from "@/components/sections/cheonan/08-ConsultationBottom";
 import { Closing } from "@/components/sections/cheonan/09-Closing";
 import { Footer } from "@/components/sections/cheonan/10-Footer";
+import { ModernPage } from "@/components/modern/ModernPage";
+import { StyleSwitch } from "@/components/modern/StyleSwitch";
 
 export const metadata: Metadata = {
   title: site.defaultTitle,
@@ -44,7 +46,8 @@ const SECTIONS = [
 /** 화면 아래 고정 '문의 남기기' 버튼. 원본에는 없어서 꺼 둠 — 켜려면 true */
 const SHOW_FLOATING_CTA = false;
 
-export default function CheonanPage() {
+/** 스타일 1 · 기존 페이지 */
+function OriginalPage() {
   return (
     <>
       <Header />
@@ -56,4 +59,9 @@ export default function CheonanPage() {
       {SHOW_FLOATING_CTA && <FloatingCta />}
     </>
   );
+}
+
+/** 두 스타일을 비교하는 동안만 StyleSwitch 를 쓴다. 정해지면 고른 쪽만 남긴다 */
+export default function CheonanPage() {
+  return <StyleSwitch pages={{ "1": <OriginalPage />, "2": <ModernPage /> }} />;
 }
