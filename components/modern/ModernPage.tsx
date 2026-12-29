@@ -29,7 +29,7 @@ function Profile({ person }: { person: Person }) {
   const [w, h] = (person.photo.ratio ?? "1 / 1").split("/").map(Number);
   return (
     <div className="t-person">
-      <Reveal><h2 data-size={person.affiliationStyle}>{person.affiliation}</h2></Reveal>
+      {person.affiliation && <Reveal><h2 data-size={person.affiliationStyle}>{person.affiliation}</h2></Reveal>}
       <Reveal className="t-card">
         <div className="t-photo">
           {person.photo.src && <Image src={asset(person.photo.src)} alt={person.photo.alt} width={w} height={h} sizes="420px" />}

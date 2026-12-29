@@ -148,7 +148,7 @@ export const parkSeungsoo = {
   name: "박승수",                       // 띄어쓰기 없는 이름
   displayName: "박 승 수",              // 크게 보이는 이름 (원본 디자인의 글자 사이 띄어쓰기)
   role: "변호사",                       // 직함 — 없으면 이 줄을 지움
-  affiliation: "협력 법무법인 피앤엘",   // 이름 위 소속 제목
+  affiliation: "협력 법무법인 피앤엘",   // 이름 위 소속 제목 (줄을 지우면 제목 없이 표시)
   affiliationStyle: "partner",          // "main" = 36px, "partner" = 26px
   portrait: { src: "/images/cheonan/attorney-park-seungsoo.png", alt: "박승수 변호사", ratio: "799 / 1198", focus: "50% 10%" },
   careers: ["경력 1", "경력 2"],
