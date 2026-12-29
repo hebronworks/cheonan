@@ -26,13 +26,13 @@ function Consult({ id }: { id: string }) {
 }
 
 function Profile({ person }: { person: Person }) {
-  const [w, h] = (person.portrait.ratio ?? "1 / 1").split("/").map(Number);
+  const [w, h] = (person.photo.ratio ?? "1 / 1").split("/").map(Number);
   return (
     <div className="t-person">
       <Reveal><h2 data-size={person.affiliationStyle}>{person.affiliation}</h2></Reveal>
       <Reveal className="t-card">
         <div className="t-photo">
-          {person.portrait.src && <Image src={asset(person.portrait.src)} alt={person.portrait.alt} width={w} height={h} sizes="420px" />}
+          {person.photo.src && <Image src={asset(person.photo.src)} alt={person.photo.alt} width={w} height={h} sizes="420px" />}
         </div>
         <div className="t-bio">
           {person.role && <p>{person.role}</p>}
@@ -52,9 +52,9 @@ export function ModernPage() {
       <ModernHeader />
       <main>
         <section className="t-hero" aria-labelledby="hero-title">
-          {hero.profile.photo.src && (
+          {hero.profile.deskPhoto.src && (
             <div className="t-hero-photo">
-              <Image src={asset(hero.profile.photo.src)} alt={hero.profile.photo.alt} width={864} height={1413} sizes="(max-width: 500px) 130vw, 650px" priority />
+              <Image src={asset(hero.profile.deskPhoto.src)} alt={hero.profile.deskPhoto.alt} width={1455} height={2577} sizes="(max-width: 500px) 170vw, 850px" priority />
             </div>
           )}
           <h1 id="hero-title"><Lines lines={hero.title} /></h1>
@@ -126,7 +126,7 @@ export function ModernPage() {
         </section>
 
         <footer className="t-footer">
-          <strong>{site.logoText} {site.firmName}</strong>
+          <strong>{site.logoText && `${site.logoText} `}{site.firmName}</strong>
           <address>{site.businessInfo.map((l) => <span key={l}>{l}</span>)}</address>
           <p>
             <a href={site.links.privacy.href} target="_blank" rel="noopener noreferrer">{site.links.privacy.label}</a>

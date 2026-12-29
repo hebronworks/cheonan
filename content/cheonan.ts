@@ -9,13 +9,14 @@
   • 경력·실적·법률 표현은 운영자 확인 없이 추가·변경하지 않는다.
 */
 import type { ImageAsset, Line } from "./types";
+import { firm } from "./site";
 import { parkSangwoo, parkSeungsoo, type Person } from "./attorneys";
 
 /* ───────── 01 Header · 상단 바 (화면 위에 고정) ───────── */
 export const header = {
   /** 로고 이미지가 생기면 src 지정. null 이면 brandText 글자를 표시 */
-  logo: { src: null, alt: "법률사무소 피앤엘" } as ImageAsset,
-  brandText: "법률사무소 피앤엘", // [임시] 원본 상단 바 구성 미확인
+  logo: { src: null, alt: firm.office } as ImageAsset,
+  brandText: firm.office, // [임시] 이름은 content/site.ts 의 firm 에서 바꾼다
   /** 상단 바 오른쪽 버튼 — 누르면 상단 상담 폼(#form)으로 스크롤. 숨기려면 null */
   cta: { label: "문의하기", href: "#form" } as { label: string; href: string } | null,
 };
@@ -168,5 +169,6 @@ export const styleSwitch = {
   items: [
     { id: "1", name: "스타일 1", note: "기존 페이지" },
     { id: "2", name: "스타일 2", note: "새로운 스타일" },
-  ] as { id: "1" | "2"; name: string; note: string }[],
+    { id: "3", name: "스타일 3", note: "어른들을 위한" },
+  ] as { id: "1" | "2" | "3"; name: string; note: string }[],
 };

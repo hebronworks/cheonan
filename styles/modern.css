@@ -45,7 +45,7 @@
   aspect-ratio: 390 / 640; min-height: 560px; width: 100%; margin-top: -64px; padding: 80px 24px 28px; overflow: hidden; background: var(--navy); color: #fff;
 }
 .t-hero-photo { position: absolute; inset: 0; z-index: -2; animation: t-zoom 2.4s var(--ease) backwards; }
-.t-hero-photo img { position: absolute; top: 0; left: -9%; width: 131%; max-width: none; height: auto; margin-top: -77%; }
+.t-hero-photo img { position: absolute; top: 0; left: -38%; width: 170%; max-width: none; height: auto; margin-top: -86%; }
 .t-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(16 27 48 / .62), rgb(16 27 48 / .18) 18%, var(--navy-0) 30%, rgb(16 27 48 / .3) 44%, rgb(16 27 48 / .9) 62%, var(--navy) 78%); }
 .t-hero h1 { font-size: clamp(25px, 7.7vw, 38px); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .t-hero .mark { color: #9cc0ff; }
@@ -93,7 +93,7 @@
 .modern .t-person h2[data-size="partner"] { font-size: 26px; line-height: 36px; }
 .t-card { margin-top: 24px; overflow: hidden; border-radius: 24px; background: var(--navy); color: #fff; }
 .t-photo { position: relative; height: 380px; overflow: hidden; background: linear-gradient(160deg, #eef2f8, #b9c7de); }
-.t-photo img { position: absolute; top: 32px; left: 50%; width: 330px; max-width: none; height: auto; transform: translateX(-50%); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.t-photo img { position: absolute; left: -10%; width: 125%; max-width: none; height: auto; margin-top: -24%; }
 .t-photo::after { content: ""; position: absolute; inset: 48% 0 -1px; background: linear-gradient(var(--navy-0), rgb(16 27 48 / .82) 68%, var(--navy)); }
 .t-bio { position: relative; margin-top: -72px; padding: 0 24px 16px; }
 .t-bio p { font-size: 17px; line-height: 25.5px; font-weight: 600; color: #c9d7f0; }
@@ -136,6 +136,9 @@
   .switch-thumb-1 i:nth-child(1) { width: 100%; height: 26px; border-radius: 0; background: #293731; }
   .switch-thumb-1 i:nth-child(2) { width: 26px; height: 5px; background: #293731; }
   .switch-thumb-1 i:nth-child(3) { width: 32px; height: 14px; background: #e5e8eb; }
+  .switch-thumb-3 i:nth-child(1) { height: 24px; background: #c9bfb6; }
+  .switch-thumb-3 i:nth-child(2) { height: 10px; margin-top: -8px; background: #47190f; }
+  .switch-thumb-3 i:nth-child(3) { height: 14px; border: 2px solid #47190f; }
   .switch-thumb-2 i:nth-child(1) { width: 24px; height: 8px; background: #101b30; }
   .switch-thumb-2 i:nth-child(2) { height: 22px; border-radius: 5px; background: #101b30; }
   .switch-thumb-2 i:nth-child(3) { height: 9px; border-radius: 4px; background: #194aa6; }

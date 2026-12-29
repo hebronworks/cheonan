@@ -7,17 +7,26 @@
 */
 import type { ImageAsset } from "./types";
 
+/**
+ * [임시] 사무소 이름. 이름이 정해지면 아래 두 줄만 바꾸면 모든 스타일과 푸터에 함께 반영된다.
+ * 바꾸기 전 이름: office "법률사무소 피앤엘", partner "법무법인 피앤엘"
+ */
+export const firm = {
+  office: "법률사무소 ○○○",
+  partner: "법무법인 ○○○",
+};
+
 export const site = {
-  defaultTitle: "법무법인 피앤엘 P&L",
+  defaultTitle: firm.office,
   defaultDescription:
     "엘리트 검사 출신 박상우 변호사. 좋은 자리를 마다하고, 고향 충청에서 사명감으로 일합니다.",
 
   /** 로고 이미지. 원본 파일을 받으면 src 를 지정. null 이면 logoText 글자로 표시 */
-  logo: { src: null, alt: "P&L" } as ImageAsset,
-  logoText: "P&L",
+  logo: { src: null, alt: firm.office } as ImageAsset,
+  logoText: "",
 
   /** 푸터 상호 */
-  firmName: "법률사무소 피앤엘",
+  firmName: firm.office,
 
   /** 푸터 사업자 정보 — 원문 줄 구성 그대로 */
   businessInfo: [
@@ -26,8 +35,7 @@ export const site = {
   ],
 
   contact: {
-    /** 원문 표기 그대로('피앤앨'). 오탈자 여부 운영자 확인 필요 */
-    title: "피앤앨 문의방법",
+    title: `${firm.office} 문의방법`,
     hours: "평일: 10:00- 18:00 점심: 12:00 - 13:00",
     emailLabel: "E-MAIL:",
     email: "pnl@lawfirmpnl.co.kr",
@@ -40,5 +48,5 @@ export const site = {
     disclaimer: { label: "면책약관", href: null as string | null },
   },
 
-  copyright: "© 2024. P&L LAW. All rights reserved.",
+  copyright: `© 2024. ${firm.office}. All rights reserved.`,
 };

@@ -7,6 +7,7 @@
   • 사진 ratio 는 원본 사진의 가로/세로 픽셀 그대로 → 잘림 없이 원본 비율로 표시된다.
     focus 는 비율을 바꿨을 때 남길 위치(얼굴 쪽)다.
 */
+import { firm } from "./site";
 import type { ImageAsset } from "./types";
 
 export type Person = {
@@ -23,6 +24,8 @@ export type Person = {
   affiliationStyle: "main" | "partner";
   /** 전문가 소개용 프로필 사진 (배경 투명 원본, 회색 원 안에 표시) */
   portrait: ImageAsset;
+  /** 스타일 2·3 소개 사진 (사무실 배경, 두 사람 같은 구도) */
+  photo: ImageAsset;
   /** 전문가 소개 경력 (위에서부터 순서대로) */
   careers: string[];
 };
@@ -32,7 +35,7 @@ export const parkSangwoo = {
   name: "박상우",
   displayName: "박 상 우",
   role: "대표 변호사",
-  affiliation: "천안 법률사무소 피앤엘",
+  affiliation: `천안 ${firm.office}`,
   affiliationStyle: "main",
   portrait: {
     src: "/images/cheonan/attorney-park-sangwoo.png", // 원본 800×1120
@@ -41,6 +44,7 @@ export const parkSangwoo = {
     zoom: 0.86, // 원 안 사진 크기 = 원 지름 × 0.86 (클수록 인물이 커짐) — 캡처 기준
     offsetY: 0, // 원 위쪽에서 사진을 띄우는 간격(px). 늘리면 인물이 아래로 내려감
   },
+  photo: { src: "/images/cheonan/profile-park-sangwoo.webp", alt: "박상우 대표 변호사", ratio: "1000 / 1500" },
   careers: [
     "제26회 사법시험 합격",
     "서울대학교 법과대학 졸업",
@@ -53,6 +57,12 @@ export const parkSangwoo = {
   /** 02 Hero(첫 화면)에 쓰는 박상우 대표 정보 — 원본 첫 화면 문구 그대로 */
   hero: {
     label: "박상우 대표변호사",
+    /** 스타일 2·3 첫 화면 사진 (소개 사진과 같은 사무실) */
+    deskPhoto: {
+      src: "/images/cheonan/hero-park-sangwoo-desk.webp",
+      alt: "사무실 책상에 앉은 박상우 대표변호사",
+      ratio: "1455 / 2577",
+    } as ImageAsset,
     photo: {
       src: "/images/cheonan/hero-park-sangwoo-office.png", // 원본 864×1413
       alt: "사무실 책상에 앉은 박상우 대표변호사",
@@ -76,7 +86,7 @@ export const parkSeungsoo = {
   name: "박승수",
   displayName: "박 승 수",
   role: "변호사",
-  affiliation: "협력 법무법인 피앤엘",
+  affiliation: `협력 ${firm.partner}`,
   affiliationStyle: "partner",
   portrait: {
     src: "/images/cheonan/attorney-park-seungsoo.png", // 원본 799×1198
@@ -85,9 +95,10 @@ export const parkSeungsoo = {
     zoom: 0.82,
     offsetY: 22,
   },
+  photo: { src: "/images/cheonan/profile-park-seungsoo.webp", alt: "박승수 변호사", ratio: "1000 / 1500" },
   careers: [
     "고려대학교 법과대학 법학과",
-    "현) 법무법인 피앤엘",
+    `현) ${firm.partner}`,
     "전) 법무법인 태신",
     "강제추행, 성폭법위반 등 수사단계 무혐의 다수",
     "형사사건 공판단계 무죄 다수",

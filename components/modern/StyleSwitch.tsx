@@ -3,11 +3,11 @@
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { styleSwitch as copy } from "@/content/cheonan";
 
-type Style = "1" | "2";
+type Style = "1" | "2" | "3";
 const sections = () => [...document.querySelectorAll<HTMLElement>("main > section, main footer")];
 
 /**
- * 시안 비교용. 넓은 화면에서는 500px 열 옆 버튼으로 바꾸고, 휴대폰에서는 주소 뒤에 ?style=2 를 붙여 본다.
+ * 시안 비교용. 넓은 화면에서는 500px 열 옆 버튼으로 바꾸고, 휴대폰에서는 주소 뒤에 ?style=2 처럼 붙여 본다.
  * 스타일을 정하면 이 컴포넌트를 지우고 app/cheonan/page.tsx 에서 고른 쪽만 남기면 된다.
  */
 export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
@@ -15,7 +15,8 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
   const keep = useRef<{ index: number; ratio: number } | null>(null);
 
   useLayoutEffect(() => {
-    if (new URLSearchParams(location.search).get("style") === "2") setStyle("2");
+    const asked = new URLSearchParams(location.search).get("style");
+    if (asked === "2" || asked === "3") setStyle(asked);
   }, []);
 
   // 바꾸기 전에 보던 섹션을 그대로 보여 준다
