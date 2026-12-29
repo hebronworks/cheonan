@@ -19,7 +19,7 @@ export type Person = {
   /** 직함. 없으면 비워 둔다 */
   role?: string;
   /** 소속 — 전문가 소개에서 이름 위 제목으로 표시 */
-  affiliation: string;
+  affiliation?: string;
   /** 소속 제목 크기: "main" 36px / "partner" 26px */
   affiliationStyle: "main" | "partner";
   /** 전문가 소개용 프로필 사진 (배경 투명 원본, 회색 원 안에 표시) */
@@ -86,7 +86,7 @@ export const parkSeungsoo = {
   name: "박승수",
   displayName: "박 승 수",
   role: "변호사",
-  affiliation: `협력 ${firm.partner}`,
+  // 소속 제목 없이 앞사람 바로 아래에 붙인다. 다시 보이려면: affiliation: `협력 ${firm.partner}`,
   affiliationStyle: "partner",
   portrait: {
     src: "/images/cheonan/attorney-park-seungsoo.png", // 원본 799×1198

@@ -73,7 +73,8 @@
 .c-cases small { display: block; font-size: 18px; }
 .c-cases strong { display: block; margin-top: 2px; font-family: var(--serif); font-size: clamp(27px, 7.8vw, 33px); line-height: 1.45; font-weight: 700; letter-spacing: -.03em; color: var(--wood); }
 
-.c-people { display: flex; flex-direction: column; gap: 72px; }
+.c-people { display: flex; flex-direction: column; gap: 40px; }
+.c-people > :not(:has(h2)) .c-photo { margin-top: 0; }
 .c-photo { position: relative; aspect-ratio: 1 / 1.02; margin-top: 24px; overflow: hidden; border-radius: 6px; }
 .c-photo img { position: absolute; left: -6%; width: 116%; max-width: none; height: auto; margin-top: -22%; }
 .c-careers { margin-top: 20px; }

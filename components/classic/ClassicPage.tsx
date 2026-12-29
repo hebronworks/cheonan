@@ -77,7 +77,7 @@ export function ClassicPage() {
         <section className="c-section c-tint c-people">
           {attorneys.list.map((p) => (
             <div key={p.id}>
-              <h2 data-size={p.affiliationStyle}>{p.affiliation}</h2>
+              {p.affiliation && <h2 data-size={p.affiliationStyle}>{p.affiliation}</h2>}
               <div className="c-photo">
                 {p.photo.src && <Image src={asset(p.photo.src)} alt={p.photo.alt} width={1000} height={1500} sizes="500px" />}
               </div>

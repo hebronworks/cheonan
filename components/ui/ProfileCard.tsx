@@ -8,12 +8,14 @@ import Image from "next/image";
 export function ProfileCard({ person }: { person: Person }) {
   return (
     <article aria-labelledby={`${person.id}-name`} className="flex flex-col items-center text-center">
-      <h2 className={person.affiliationStyle === "main" ? "type-attorneys-title" : "type-partner-title"}>
-        {person.affiliation}
-      </h2>
+      {person.affiliation && (
+        <h2 className={person.affiliationStyle === "main" ? "type-attorneys-title" : "type-partner-title"}>
+          {person.affiliation}
+        </h2>
+      )}
 
       <div
-        className="relative mt-[var(--sp-30)] overflow-hidden rounded-full bg-photo-circle"
+        className={`relative ${person.affiliation ? "mt-[var(--sp-30)]" : ""} overflow-hidden rounded-full bg-photo-circle`}
         style={{ width: "var(--circle-d)", height: "var(--circle-d)" }}
       >
         {/* 배경이 투명한 원본을 원보다 조금 작게 가운데 놓고, 아래는 원 끝까지 닿게 한다 */}
