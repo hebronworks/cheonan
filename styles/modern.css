@@ -1,0 +1,148 @@
+/*
+  스타일 2 · 새로운 스타일. 모두 .modern 안에서만 적용되어 스타일 1에는 영향이 없다.
+  강조색은 --accent 한 줄만 바꾸면 전체에 반영된다.
+*/
+.modern {
+  --accent: #194aa6;
+  --navy: #101b30;
+  --navy-0: rgb(16 27 48 / 0);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --header-h: 64px;
+  --c-check: var(--accent);
+  background: #fff; color: #191f28;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+}
+.modern :focus-visible { outline: 3px solid #191f28; outline-offset: 2px; }
+.modern h2 { font-size: 30px; line-height: 40px; font-weight: 700; letter-spacing: -.03em; }
+.modern h2 strong { font-weight: inherit; }
+.modern .mark { background: none; color: var(--accent); font-weight: inherit; }
+.modern .reveal { transform: translateY(36px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.modern .reveal.is-visible { transform: none; }
+
+.t-header {
+  position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+  height: 64px; padding: 0 16px 0 24px; color: #fff; transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.t-header[data-solid="true"] { background: rgb(255 255 255 / .94); color: var(--navy); backdrop-filter: blur(12px); }
+.t-logo { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+.t-header-cta { display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; }
+
+.t-section { padding: 88px 24px; }
+.t-grey { background: #f2f4f6; }
+.t-dark { background: var(--navy); color: #fff; }
+.t-eyebrow { margin-bottom: 8px; font-size: 17px; line-height: 25.5px; font-weight: 600; color: var(--accent); }
+.t-dark .t-eyebrow { color: #9dbcf2; }
+.t-pre { margin-bottom: 8px; font-size: 18px; line-height: 27px; font-weight: 500; letter-spacing: -.02em; color: #4e5968; }
+.t-button {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 56px; border-radius: 16px;
+  background: var(--accent); color: #fff; font-size: 18px; font-weight: 700; transition: transform .16s var(--ease);
+}
+.t-button:active { transform: scale(.97); }
+
+/* 첫 화면: 인물은 위쪽, 사진 아래가 네이비로 스며들어 그 위에 문구가 놓인다 */
+.t-hero {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end;
+  aspect-ratio: 390 / 640; min-height: 560px; width: 100%; margin-top: -64px; padding: 80px 24px 28px; overflow: hidden; background: var(--navy); color: #fff;
+}
+.t-hero-photo { position: absolute; inset: 0; z-index: -2; animation: t-zoom 2.4s var(--ease) backwards; }
+.t-hero-photo img { position: absolute; top: 0; left: -9%; width: 131%; max-width: none; height: auto; margin-top: -77%; }
+.t-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(16 27 48 / .62), rgb(16 27 48 / .18) 18%, var(--navy-0) 30%, rgb(16 27 48 / .3) 44%, rgb(16 27 48 / .9) 62%, var(--navy) 78%); }
+.t-hero h1 { font-size: clamp(25px, 7.7vw, 38px); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
+.t-hero .mark { color: #9cc0ff; }
+.t-hero-lead { margin-top: 14px; font-size: clamp(16px, 4.7vw, 21px); line-height: 1.5; letter-spacing: -.02em; color: #e3eaf5; }
+.t-hero .t-button { margin-top: 24px; box-shadow: 0 8px 24px rgb(0 0 0 / .32); }
+.t-hero :focus-visible, .t-header[data-solid="false"] :focus-visible, .t-dark :focus-visible, .t-footer :focus-visible { outline-color: #fff; }
+.t-hero h1, .t-hero-lead, .t-hero .t-button { animation: t-rise .8s var(--ease) .15s backwards; }
+.t-hero-lead { animation-delay: .3s; }
+.t-hero .t-button { animation-delay: .42s; }
+@keyframes t-rise { from { opacity: 0; transform: translateY(36px); } }
+@keyframes t-zoom { from { transform: scale(1.08); } }
+
+/* 형사 분야 */
+.t-areas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 28px 0 40px; }
+.t-areas li { padding: 20px; border: 1px solid #d5dce7; border-radius: 18px; background: #f1f4f9; font-size: 20px; line-height: 28px; font-weight: 700; letter-spacing: -.02em; }
+.t-say { font-size: 22px; line-height: 32px; font-weight: 700; letter-spacing: -.03em; }
+
+/* 상담 폼: 동작은 스타일 1과 같은 ConsultForm, 모양만 바꾼다 */
+.t-form { margin-top: 12px; }
+.t-form form > .flex { gap: 12px; margin-top: 4px; }
+.t-form .type-consent { font-size: 15px; color: #333d4b; }
+.t-form input[type="checkbox"] { width: 22px; height: 22px; }
+.t-form .type-label { font-size: 15px; line-height: 22.5px; font-weight: 600; color: #191f28; }
+.t-form .type-input { margin-top: 4px; padding-inline: 16px; border: 2px solid #fff; border-radius: 16px; background: #fff; font-size: 17px; font-weight: 500; letter-spacing: -.01em; }
+.t-form input.type-input { height: 50px !important; }
+.t-form .type-input::placeholder { color: #5f6b7a; opacity: 1; }
+.t-form .type-input:focus { border-color: var(--accent); }
+.t-form .type-input[aria-invalid="true"]:not(:focus) { border-color: #f04452; }
+.t-form .type-submit { height: 56px !important; margin-top: 4px; border-radius: 16px; background: var(--accent); font-size: 18px; font-weight: 700; box-shadow: 0 8px 20px rgb(25 74 166 / .32); }
+.t-form .text-required { color: #d22030; }
+
+/* 사례 */
+.t-cases { overflow: hidden; }
+.t-ticker { display: flex; margin: 36px -24px 0; }
+.t-ticker ul { display: flex; flex: none; animation: t-ticker 30s linear infinite; }
+.t-ticker:hover ul, .t-ticker:focus-within ul { animation-play-state: paused; }
+.t-ticker li { flex: none; width: 200px; margin-right: 12px; padding: 24px; border-radius: 20px; background: rgb(255 255 255 / .08); }
+.t-ticker span { display: block; font-size: 15px; line-height: 22.5px; color: #b9c4d8; }
+.t-ticker small { display: block; font-size: 13px; }
+.t-ticker strong { display: block; margin-top: 4px; font-size: 22px; line-height: 31px; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+@keyframes t-ticker { to { transform: translateX(-100%); } }
+
+/* 변호사: 사진이 아래 네이비로 스며들어 이름과 경력까지 한 장으로 이어진다 */
+.t-people { display: flex; flex-direction: column; gap: 72px; }
+.modern .t-person h2[data-size="partner"] { font-size: 26px; line-height: 36px; }
+.t-card { margin-top: 24px; overflow: hidden; border-radius: 24px; background: var(--navy); color: #fff; }
+.t-photo { position: relative; height: 380px; overflow: hidden; background: linear-gradient(160deg, #eef2f8, #b9c7de); }
+.t-photo img { position: absolute; top: 32px; left: 50%; width: 330px; max-width: none; height: auto; transform: translateX(-50%); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.t-photo::after { content: ""; position: absolute; inset: 48% 0 -1px; background: linear-gradient(var(--navy-0), rgb(16 27 48 / .82) 68%, var(--navy)); }
+.t-bio { position: relative; margin-top: -72px; padding: 0 24px 16px; }
+.t-bio p { font-size: 17px; line-height: 25.5px; font-weight: 600; color: #c9d7f0; }
+.t-bio h3 { font-size: 36px; line-height: 46px; font-weight: 800; letter-spacing: -.02em; }
+.t-bio ul { margin-top: 20px; padding-top: 8px; border-top: 1px solid rgb(255 255 255 / .16); }
+.t-bio li { padding: 9px 0; font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -.02em; color: #e3e9f4; }
+
+/* 선택 이유 */
+.t-reasons { padding-top: 0; }
+.t-reasons ol { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.t-reasons li { padding: 28px 24px; border-radius: 24px; background: #f2f4f6; }
+.t-reasons li > span { font-size: 40px; line-height: 48px; font-weight: 800; letter-spacing: -.03em; color: var(--accent); }
+.t-reasons h3 { margin-top: 12px; font-size: 20px; line-height: 29px; font-weight: 700; letter-spacing: -.03em; }
+.t-reasons li p { margin-top: 8px; font-size: 17px; line-height: 27px; letter-spacing: -.02em; color: #4e5968; }
+
+.t-closing { padding: 112px 24px; font-size: 30px; line-height: 42px; font-weight: 700; letter-spacing: -.03em; }
+.t-footer { padding: 48px 24px calc(56px + env(safe-area-inset-bottom)); border-top: 1px solid rgb(255 255 255 / .12); background: var(--navy); color: #a9b4c7; font-size: 14px; line-height: 23px; }
+.t-footer strong { display: block; margin-bottom: 8px; font-size: 15px; color: #fff; }
+.t-footer p + strong { margin-top: 28px; }
+.t-footer address { font-style: normal; }
+.t-footer address span { display: block; }
+.t-footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── 스타일 비교 버튼 (500px 열 옆 빈 곳이 있는 넓은 화면에서만) ── */
+.switch { display: none; }
+@media (min-width: 980px) {
+  .switch {
+    position: fixed; top: 50%; left: calc(50% + 250px + 32px); z-index: 50; display: flex; flex-direction: column; gap: 8px;
+    width: 188px; padding: 16px 12px 12px; border-radius: 20px; background: #fff; box-shadow: 0 8px 32px rgb(25 31 40 / .12); transform: translateY(-50%);
+    font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 13px; line-height: 19.5px; color: #6b7684;
+  }
+  .switch > p { padding: 0 8px 4px; font-weight: 600; }
+  .switch button { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; text-align: left; cursor: pointer; }
+  .switch button:hover { background: #f9fafb; }
+  .switch button[aria-pressed="true"] { background: #f2f4f6; box-shadow: inset 0 0 0 2px #191f28; }
+  .switch strong { display: block; font-size: 15px; line-height: 22.5px; color: #191f28; }
+  .switch-thumb { display: flex; flex-direction: column; gap: 4px; flex: none; width: 44px; height: 64px; padding: 6px; border: 1px solid #e5e8eb; border-radius: 8px; background: #fff; }
+  .switch-thumb i { border-radius: 2px; }
+  .switch-thumb-1 { align-items: center; padding: 0 0 6px; overflow: hidden; }
+  .switch-thumb-1 i:nth-child(1) { width: 100%; height: 26px; border-radius: 0; background: #293731; }
+  .switch-thumb-1 i:nth-child(2) { width: 26px; height: 5px; background: #293731; }
+  .switch-thumb-1 i:nth-child(3) { width: 32px; height: 14px; background: #e5e8eb; }
+  .switch-thumb-2 i:nth-child(1) { width: 24px; height: 8px; background: #101b30; }
+  .switch-thumb-2 i:nth-child(2) { height: 22px; border-radius: 5px; background: #101b30; }
+  .switch-thumb-2 i:nth-child(3) { height: 9px; border-radius: 4px; background: #194aa6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern *, .modern *::before { animation: none !important; transition: none !important; }
+  .modern .reveal { transform: none; }
+  .t-ticker { overflow-x: auto; }
+}

@@ -20,6 +20,7 @@ content/types.ts                콘텐츠 형식 (줄·강조·이미지)
 styles/tokens.css               색·폰트·글자 스타일·섹션 여백 ([확인]/[임시] 표기)
 components/layout/              MobileShell(500px 열), FixedColumn, FloatingCta, Section
 components/sections/cheonan/    01-Header … 10-Footer
+components/modern/              스타일 2(새로운 스타일)와 비교 버튼 — 모양은 styles/modern.css, 문구는 content/ 공용
 components/ui/                  Button, ProfileCard, CaseCard, Media, Lines, ConsultForm, Reveal
 lib/consult.ts                  폼 검증 (클라이언트·서버 공통)
 app/api/consult/route.ts        상담 접수 API

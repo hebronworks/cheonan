@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /*
   GITHUB_PAGES=true 로 빌드하면 GitHub Pages 미리보기용 정적 사이트(out/)를 만든다.
-  - 주소가 https://hebronworks.github.io/pnl-site/ 아래라서 basePath 를 붙인다.
+  - 주소가 https://hebronworks.github.io/cheonan/ 아래라서 basePath 를 붙인다.
   - 정적 사이트에는 서버가 없으므로 상담 API·이미지 최적화·리디렉션은 쓰지 않는다.
   평소 개발(npm run dev)과 운영 배포에는 영향이 없다.
 */
