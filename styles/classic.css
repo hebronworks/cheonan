@@ -76,9 +76,8 @@
 .c-people { display: flex; flex-direction: column; gap: 72px; }
 .c-photo { position: relative; aspect-ratio: 1 / 1.02; margin-top: 24px; overflow: hidden; border-radius: 6px; }
 .c-photo img { position: absolute; left: -6%; width: 116%; max-width: none; height: auto; margin-top: -22%; }
-.c-careers { margin-top: 24px; }
-.c-careers li { padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: clamp(18px, 5.2vw, 21px); line-height: 1.5; letter-spacing: -.03em; }
-.c-careers li:last-child { border-bottom: 0; }
+.c-careers { margin-top: 20px; }
+.c-careers li { padding: 2px 0; font-size: clamp(18px, 5.2vw, 21px); line-height: 1.5; letter-spacing: -.03em; }
 
 .c-reasons { margin-top: 32px; border-top: 3px solid var(--wood); text-align: left; }
 .c-reasons li { position: relative; padding: 28px 0 30px 52px; border-bottom: 1px solid var(--rule); }
