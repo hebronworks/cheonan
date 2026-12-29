@@ -17,7 +17,7 @@ export function Footer() {
           {site.logo.src ? (
             <Image src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${site.logo.src}`} alt={site.logo.alt} width={40} height={20} className="h-5 w-auto" />
           ) : (
-            <span aria-hidden="true">{site.logoText}</span>
+            site.logoText && <span aria-hidden="true">{site.logoText}</span>
           )}
           {site.firmName}
         </p>

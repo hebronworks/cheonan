@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/noto-sans-kr"; // Noto Sans KR (OFL) — 자체 호스팅
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css"; // 스타일 2 (OFL)
+import "@fontsource-variable/noto-serif-kr"; // 스타일 3 제목 (OFL)
 import "./globals.css";
 import { site } from "@/content/site";
 

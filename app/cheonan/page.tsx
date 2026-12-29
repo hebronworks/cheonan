@@ -22,6 +22,7 @@ import { ConsultationBottom } from "@/components/sections/cheonan/08-Consultatio
 import { Closing } from "@/components/sections/cheonan/09-Closing";
 import { Footer } from "@/components/sections/cheonan/10-Footer";
 import { ModernPage } from "@/components/modern/ModernPage";
+import { ClassicPage } from "@/components/classic/ClassicPage";
 import { StyleSwitch } from "@/components/modern/StyleSwitch";
 
 export const metadata: Metadata = {
@@ -61,7 +62,7 @@ function OriginalPage() {
   );
 }
 
-/** 두 스타일을 비교하는 동안만 StyleSwitch 를 쓴다. 정해지면 고른 쪽만 남긴다 */
+/** 세 스타일을 비교하는 동안만 StyleSwitch 를 쓴다. 정해지면 고른 쪽만 남긴다 */
 export default function CheonanPage() {
-  return <StyleSwitch pages={{ "1": <OriginalPage />, "2": <ModernPage /> }} />;
+  return <StyleSwitch pages={{ "1": <OriginalPage />, "2": <ModernPage />, "3": <ClassicPage /> }} />;
 }
