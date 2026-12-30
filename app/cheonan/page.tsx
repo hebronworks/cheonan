@@ -29,8 +29,7 @@ import { StyleSwitch } from "@/components/modern/StyleSwitch";
 export const metadata: Metadata = {
   title: site.defaultTitle,
   description: site.defaultDescription,
-  // 비교 기간에는 스타일별 주소가 여러 개라 대표 주소를 두지 않는다 (검색 노출도 꺼져 있음)
-  ...(process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1" ? {} : { alternates: { canonical: "/cheonan" } }),
+  alternates: { canonical: process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1" ? "/" : "/cheonan" },
 };
 
 // 표시 순서는 원본 모바일 화면 기준
