@@ -123,11 +123,9 @@ export function ConsultForm() {
             className="h-[18px] w-[18px] shrink-0 accent-[var(--c-check)]"
           />
           <label htmlFor={`${uid}-agree`} className="cursor-pointer">
-            {copy.consent.label}
+            <a href={site.links.privacy.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{copy.consent.link}</a>
+            {copy.consent.rest}
           </label>
-          <a href={site.links.privacy.href} target="_blank" rel="noopener noreferrer" className="-ml-[6px] underline underline-offset-2">
-            {copy.consent.detailLabel}
-          </a>
         </div>
         {errors.agree && <p id={`${uid}-agree-err`} className={errCls}>{errors.agree}</p>}
       </div>

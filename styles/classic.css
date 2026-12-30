@@ -21,8 +21,8 @@
 .classic .mark { background: none; font-weight: inherit; color: var(--wood); box-shadow: inset 0 -3px var(--brass); }
 
 .c-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 72px; padding: 0 16px 0 20px; border-bottom: 3px solid var(--wood); background: #fff; }
-.c-logo { font-family: var(--serif); font-size: clamp(18px, 5.4vw, 22px); font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
-.c-header-cta { display: flex; align-items: center; height: 52px; padding: 0 18px; border-radius: 6px; background: var(--wood); color: #fff; font-size: 19px; font-weight: 700; white-space: nowrap; }
+.c-logo { font-family: var(--serif); font-size: clamp(15px, 4.8vw, 22px); font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+.c-header-cta { display: flex; align-items: center; height: 52px; padding: 0 clamp(12px, 4vw, 18px); border-radius: 6px; background: var(--wood); color: #fff; font-size: 19px; font-weight: 700; white-space: nowrap; }
 .c-button { display: flex; align-items: center; justify-content: center; height: 72px; margin-top: 28px; border-radius: 6px; background: var(--wood); color: #fff; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
 .c-button:hover, .c-header-cta:hover { background: #33110a; }
 
@@ -97,6 +97,7 @@
 .c-reasons p { margin-top: 10px; font-size: 19px; line-height: 1.7; letter-spacing: -.02em; }
 
 .c-closing { padding: 80px 20px; background: var(--wood); color: #fff; font-family: var(--serif); font-size: clamp(25px, 7.2vw, 32px); line-height: 1.6; font-weight: 700; letter-spacing: -.03em; }
+.c-sign { margin-top: 24px; font-size: 20px; line-height: 1.5; letter-spacing: -.02em; }
 .c-footer { padding: 48px 20px calc(56px + env(safe-area-inset-bottom)); background: var(--tint); font-size: 17px; line-height: 1.7; text-align: left; }
 .c-footer strong { display: block; margin-bottom: 6px; font-size: 20px; font-weight: 700; }
 .c-footer address { margin-bottom: 28px; font-style: normal; }

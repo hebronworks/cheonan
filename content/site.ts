@@ -8,13 +8,15 @@
 import type { ImageAsset } from "./types";
 
 /**
- * [임시] 사무소 이름. 이름이 정해지면 office 한 줄만 바꾸면 모든 스타일과 푸터에 함께 반영된다.
- * 바꾸기 전 이름: office "법률사무소 피앤엘", partner "법무법인 피앤엘"
+ * 사무소 이름 — 사업자등록증 상호 그대로 ("법률사무소 박상우" 아님).
+ * office 한 줄만 바꾸면 모든 스타일과 푸터, 약관에 함께 반영된다.
  */
 export const firm = {
-  office: "법률사무소 ○○○",
-  partner: "법무법인 지킴", // 박승수 변호사 소속 (2026-12-30 운영자 확인),
+  office: "변호사 박상우 법률사무소",
+  partner: "법무법인 지킴", // 박승수 변호사 소속 (2026-12-30 운영자 확인)
 };
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const site = {
   defaultTitle: firm.office,
@@ -37,15 +39,12 @@ export const site = {
   contact: {
     title: `${firm.office} 문의방법`,
     hours: "평일: 10:00- 18:00 점심: 12:00 - 13:00",
-    emailLabel: "E-MAIL:",
-    email: "pnl@lawfirmpnl.co.kr",
   },
 
   links: {
-    /** 약관 이전 후 내부 경로(예: "/privacy-2")로 바꾼다 */
-    privacy: { label: "개인정보 처리방침", href: "https://pnllaw.kr/privacy-2" },
-    /** 링크 대상 미확인 → href 가 null 이면 글자만 표시 */
-    disclaimer: { label: "면책약관", href: null as string | null },
+    /** 본문은 content/policies.ts */
+    privacy: { label: "개인정보 처리방침", href: `${base}/privacy/` },
+    disclaimer: { label: "면책약관", href: `${base}/disclaimer/` },
   },
 
   copyright: `© 2024. ${firm.office}. All rights reserved.`,
