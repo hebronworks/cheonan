@@ -4,6 +4,7 @@
   문구·사진은 content/ 에서 바꾸면 두 스타일에 함께 반영된다. 모양은 styles/modern.css
 */
 import Image from "next/image";
+import Link from "next/link";
 import { ConsultForm } from "@/components/ui/ConsultForm";
 import { Lines, linesToText } from "@/components/ui/Lines";
 import { Reveal } from "@/components/ui/Reveal";
@@ -24,7 +25,7 @@ function Consult({ id }: { id: string }) {
         <p className="t-eyebrow"><Lines lines={consultation.pre} /></p>
         <h2 id={`${id}-title`}><Lines lines={consultation.title} /></h2>
       </Reveal>
-      <div className="t-form"><ConsultForm /></div>
+      <div className="t-form"><ConsultForm id={id} /></div>
     </section>
   );
 }
@@ -141,9 +142,9 @@ export function ModernPage({ theme }: { theme?: "old" }) {
           <strong>{site.logoText && `${site.logoText} `}{site.firmName}</strong>
           <address>{site.businessInfo.map((l) => <span key={l}>{l}</span>)}</address>
           <p>
-            <a href={site.links.privacy.href} target="_blank" rel="noopener noreferrer">{site.links.privacy.label}</a>
+            <Link href={site.links.privacy.href}>{site.links.privacy.label}</Link>
             {" | "}
-            <a href={site.links.disclaimer.href} target="_blank" rel="noopener noreferrer">{site.links.disclaimer.label}</a>
+            <Link href={site.links.disclaimer.href}>{site.links.disclaimer.label}</Link>
           </p>
           <p>{site.copyright}</p>
           <strong>{site.contact.title}</strong>

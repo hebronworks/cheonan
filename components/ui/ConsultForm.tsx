@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { validate, LIMITS, type ConsultInput, type FieldErrors } from "@/lib/consult";
 import { form as copy } from "@/content/cheonan";
@@ -18,9 +19,12 @@ type FieldKey = "name" | "phone" | "message";
 const AGREE_BY_DEFAULT = true;
 const EMPTY: ConsultInput = { name: "", phone: "", message: "", agree: AGREE_BY_DEFAULT };
 
-export function ConsultForm() {
+/** 처리방침을 보고 돌아왔을 때 입력하던 내용을 되살린다. 이 탭의 메모리에만 두고 저장하지 않는다. */
+const drafts = new Map<string, ConsultInput>();
+
+export function ConsultForm({ id }: { id: string }) {
   const uid = useId();
-  const [values, setValues] = useState<ConsultInput>(EMPTY);
+  const [values, setValues] = useState<ConsultInput>(() => drafts.get(id) ?? EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -31,6 +35,11 @@ export function ConsultForm() {
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
+
+  useEffect(() => {
+    if (status === "success") drafts.delete(id);
+    else drafts.set(id, values);
+  }, [id, status, values]);
 
   const set = <K extends keyof ConsultInput>(k: K, v: ConsultInput[K]) => {
     setValues((s) => ({ ...s, [k]: v }));
@@ -123,7 +132,7 @@ export function ConsultForm() {
             className="h-[18px] w-[18px] shrink-0 accent-[var(--c-check)]"
           />
           <label htmlFor={`${uid}-agree`} className="cursor-pointer">
-            <a href={site.links.privacy.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{copy.consent.link}</a>
+            <Link href={site.links.privacy.href} className="underline underline-offset-4">{copy.consent.link}</Link>
             {copy.consent.rest}
           </label>
         </div>

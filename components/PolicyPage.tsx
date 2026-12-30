@@ -1,14 +1,18 @@
-import Link from "next/link";
 import type { Block } from "@/content/policies";
-import { site } from "@/content/site";
+import { policyNav } from "@/content/policies";
+import { BackLink } from "./BackLink";
 
-/** 개인정보 처리방침·면책약관 공용 화면. 새 창으로 열리므로 로고를 누르면 첫 화면으로 간다. */
+/** 개인정보 처리방침·면책약관 공용 화면. 위 화살표와 맨 아래 버튼으로 보던 자리로 돌아간다. */
 export function PolicyPage({ title, blocks }: { title: string; blocks: Block[] }) {
   return (
     <div className="policy app-column">
-      <header><Link href="/">{site.firmName}</Link></header>
-      <main>
+      <header>
+        <BackLink className="policy-back" aria-label={policyNav.back}>
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+        </BackLink>
         <h1>{title}</h1>
+      </header>
+      <main>
         {blocks.map((b, i) => (
           <section key={i}>
             {b.h && <h2>{b.h}</h2>}
@@ -17,6 +21,7 @@ export function PolicyPage({ title, blocks }: { title: string; blocks: Block[] }
             {b.note && <p>{b.note}</p>}
           </section>
         ))}
+        <BackLink className="policy-button">{policyNav.backLong}</BackLink>
       </main>
     </div>
   );

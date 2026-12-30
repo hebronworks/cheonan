@@ -16,7 +16,7 @@ export const firm = {
   partner: "법무법인 지킴", // 박승수 변호사 소속 (2026-12-30 운영자 확인)
 };
 
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const address = "충청남도 천안시 동남구 청수9로 1, 3층 304, 305호(청당동, 청오빌딩)";
 
 export const site = {
   defaultTitle: firm.office,
@@ -30,11 +30,13 @@ export const site = {
   /** 푸터 상호 */
   firmName: firm.office,
 
-  /** 푸터 사업자 정보 — 원문 줄 구성 그대로 */
+  /** 푸터 사업자 정보 — 사업자등록증 기준 (2026-12-30 운영자 제공). 한 칸이 한 줄 */
   businessInfo: [
-    "대표변호사 박상우 | 충남 천안시 동남구 청수9로 1 청오법조빌딩 3F 304호 | 광고책임변호사 박상우",
-    "| 사업자등록번호 312-27-16101",
+    "대표변호사 박상우 | 광고책임변호사 박상우",
+    "사업자등록번호 312-27-16101",
+    address,
   ],
+  address,
 
   contact: {
     title: `${firm.office} 문의방법`,
@@ -43,8 +45,8 @@ export const site = {
 
   links: {
     /** 본문은 content/policies.ts */
-    privacy: { label: "개인정보 처리방침", href: `${base}/privacy/` },
-    disclaimer: { label: "면책약관", href: `${base}/disclaimer/` },
+    privacy: { label: "개인정보 처리방침", href: "/privacy" },
+    disclaimer: { label: "면책약관", href: "/disclaimer" },
   },
 
   copyright: `© 2024. ${firm.office}. All rights reserved.`,
