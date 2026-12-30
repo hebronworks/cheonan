@@ -177,6 +177,13 @@ export const form = {
   } as Record<string, string>,
 };
 
+/** 문의 접수 후 완료 화면 (/submit) */
+export const submitDone = {
+  title: "문의 완료",
+  message: ["문의가 제출되었습니다.", "감사합니다."] as Line[],
+  back: "홈으로 돌아가기",
+};
+
 /* ───────── 스타일 비교 버튼 (넓은 화면에서만 보임, 스타일이 정해지면 삭제) ───────── */
 export const styleSwitch = {
   title: "스타일 비교",
