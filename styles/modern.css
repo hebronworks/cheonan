@@ -31,6 +31,7 @@
   position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
   height: 64px; padding: 0 16px 0 24px; color: #fff; transition: background-color .3s var(--ease), color .3s var(--ease);
 }
+.t-header[data-solid="dark"] { background: #272828; }
 .t-header[data-solid="true"] { background: rgb(255 255 255 / .94); color: var(--navy); backdrop-filter: blur(12px); }
 .t-logo { font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
 .t-header-cta { display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; }
@@ -75,7 +76,7 @@
 .t-hero .mark { color: var(--on-accent); }
 .t-hero-lead { margin-top: 10px; font-size: clamp(16px, 4.7vw, 21px); line-height: 1.5; letter-spacing: -.02em; color: var(--on-body); }
 .t-hero .t-button { width: 168px; height: 52px; margin-top: 18px; box-shadow: 0 8px 24px rgb(0 0 0 / .32); }
-.t-hero :focus-visible, .t-header[data-solid="false"] :focus-visible, .t-dark :focus-visible, .t-footer :focus-visible { outline-color: #fff; }
+.t-hero :focus-visible, .t-header:not([data-solid="true"]) :focus-visible, .t-dark :focus-visible, .t-footer :focus-visible { outline-color: #fff; }
 .t-hero h1, .t-hero-lead, .t-hero .t-button { animation: t-rise .8s var(--ease) .15s backwards; }
 .t-hero-lead { animation-delay: .3s; }
 .t-hero .t-button { animation-delay: .42s; }
