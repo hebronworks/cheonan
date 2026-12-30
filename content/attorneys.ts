@@ -68,8 +68,8 @@ export const parkSangwoo = {
     } as ImageAsset,
     /** 첫 화면 사진 비교용 (비교 버튼의 2·3번). 1번은 스타일마다 지금 쓰는 사진 */
     photoOptions: {
-      "2": { src: "/images/cheonan/hero-park-sangwoo-window.webp", alt: "창가에 선 박상우 대표변호사", ratio: "1200 / 2500", focus: "50% 0%" },
-      "3": { src: "/images/cheonan/hero-park-sangwoo-desk.webp", alt: "사무실 책상에 앉은 박상우 대표변호사", ratio: "1200 / 2656", focus: "50% 0%" },
+      "2": { src: "/images/cheonan/hero-park-sangwoo-window.webp", alt: "창가에 선 박상우 대표변호사", ratio: "1200 / 2500", focus: "50% 100%", zoom: 1.25, zoomOrigin: "46% 35%" },
+      "3": { src: "/images/cheonan/hero-park-sangwoo-desk.webp", alt: "사무실 책상에 앉은 박상우 대표변호사", ratio: "1200 / 2656", focus: "50% 65%", zoom: 1.4, zoomOrigin: "50% 35%" },
     } as Record<"2" | "3", ImageAsset>,
     photo: {
       src: "/images/cheonan/hero-park-sangwoo-office.png", // 원본 864×1413

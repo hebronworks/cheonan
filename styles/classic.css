@@ -52,10 +52,16 @@
 .c-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(transparent 60%, #191514 92%); }
 .c-hero-photo img { width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 9%); }
 .c-hero-photo::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 1500 / 2005; background: linear-gradient(color-mix(in srgb, #191514 0%, transparent) 53%, color-mix(in srgb, #191514 68%, transparent) 64%, color-mix(in srgb, #191514 90%, transparent) 78%, #191514 92%); }
-/* 사진 비교 2·3번(밝은 사무실): 사진을 첫 화면 전체에 깔고, 문구와 약력 자리만 어둡게 */
-[data-photo]:not([data-photo="1"]) .c-hero-person { position: static; }
-[data-photo]:not([data-photo="1"]) .c-hero-photo img { mask-image: none; }
-[data-photo]:not([data-photo="1"]) .c-hero-photo::after { inset: 0; aspect-ratio: auto; background: linear-gradient(rgb(33 28 26 / .84), rgb(33 28 26 / .76) 34%, transparent 50%), linear-gradient(transparent 60%, color-mix(in srgb, #191514 78%, transparent) 76%, #191514 98%); }
+/* 사진 비교 2·3번(밝은 사무실): 머리끝을 버튼 바로 아래에 맞춰 크게 넣고, 문구와 약력 자리만 어둡게
+   --zoom 사진 크기 · --head 사진에서 머리끝 높이(사진 너비 기준) · --x 좌우 위치 */
+[data-photo="2"] { --zoom: 1.28; --head: .917; --x: -12%; --shade: .62; }
+[data-photo="3"] { --zoom: 1.5; --head: .897; --x: -25%; --shade: .74; }
+[data-photo]:not([data-photo="1"]) .c-hero-person { margin-top: 8px; }
+[data-photo]:not([data-photo="1"]) .c-hero-photo { overflow: visible; background: none; }
+[data-photo]:not([data-photo="1"]) .c-hero-photo img { width: calc(100% * var(--zoom)); max-width: none; margin: calc(-100% * var(--zoom) * var(--head) + 6px) 0 0 var(--x); mask-image: none; }
+[data-photo]:not([data-photo="1"]) .c-hero-photo::before { content: ""; position: absolute; inset: -700px 0 auto; height: 760px; background: linear-gradient(rgb(33 28 26 / .84), rgb(33 28 26 / .74) 600px, transparent); }
+[data-photo]:not([data-photo="1"]) .c-hero-photo::after { inset: 0; aspect-ratio: auto; background: linear-gradient(transparent 50%, color-mix(in srgb, #191514 calc(100% * var(--shade)), transparent) 72%, color-mix(in srgb, #191514 88%, transparent)); }
+[data-photo]:not([data-photo="1"]) .c-hero-profile { margin-top: 75%; margin-bottom: 20px; }
 .c-hero-profile { width: fit-content; margin: 79% 20px 24px auto; }
 .c-hero-profile strong { display: block; margin-bottom: 6px; font-size: clamp(21px, 5.9vw, 26px); line-height: 1.4; font-weight: 700; letter-spacing: -.03em; }
 .c-hero-profile li::before { content: "• "; color: #f0cd90; }
