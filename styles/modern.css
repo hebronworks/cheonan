@@ -72,6 +72,10 @@
 .t-hero-profile strong { display: block; margin-bottom: 6px; font-size: clamp(18px, 5.1vw, 23px); line-height: 1.4; font-weight: 700; letter-spacing: -.03em; }
 .t-hero-profile li { font-size: clamp(13px, 3.7vw, 17px); line-height: 1.5; letter-spacing: -.03em; color: var(--on-body); }
 .t-hero-profile li::before { content: "• "; color: var(--on-accent); }
+/* 사진 비교 2·3번(밝은 사무실): 사진을 첫 화면 전체에 깔고, 문구와 약력 자리만 어둡게 */
+[data-photo]:not([data-photo="1"]) .t-hero-person { position: static; }
+[data-photo]:not([data-photo="1"]) .t-hero-photo img { mask-image: none; }
+[data-photo]:not([data-photo="1"]) .t-hero-photo::after { inset: 0; aspect-ratio: auto; background: linear-gradient(rgb(28 32 40 / .84), rgb(28 32 40 / .76) 34%, transparent 50%), linear-gradient(transparent 60%, color-mix(in srgb, var(--navy) 78%, transparent) 76%, var(--navy) 98%); }
 .t-hero h1 { font-size: clamp(25px, 7.7vw, 38px); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .t-hero .mark { color: var(--on-accent); }
 .t-hero-lead { margin-top: 10px; font-size: clamp(16px, 4.7vw, 21px); line-height: 1.5; letter-spacing: -.02em; color: var(--on-body); }
@@ -153,13 +157,17 @@
 @media (min-width: 980px) {
   .switch {
     position: fixed; top: 50%; left: calc(50% + 250px + 32px); z-index: 50; display: flex; flex-direction: column; gap: 8px;
-    width: 188px; padding: 16px 12px 12px; border-radius: 20px; background: #fff; box-shadow: 0 8px 32px rgb(25 31 40 / .12); transform: translateY(-50%);
+    width: 188px; padding: 16px 12px 12px; border-radius: 20px; background: #fff; box-shadow: 0 8px 32px rgb(25 31 40 / .12); transform: translateY(-50%); max-height: calc(100vh - 16px); overflow-y: auto;
     font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 13px; line-height: 19.5px; color: #6b7684;
   }
   .switch > p { padding: 0 8px 4px; font-weight: 600; }
   .switch button { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; text-align: left; cursor: pointer; }
   .switch button:hover { background: #f9fafb; }
   .switch button[aria-pressed="true"] { background: #f2f4f6; box-shadow: inset 0 0 0 2px #191f28; }
+  .switch > p ~ p { padding-top: 10px; }
+  .switch-photos { display: flex; gap: 4px; }
+  .switch .switch-photos button { flex: 1; flex-direction: column; gap: 4px; padding: 4px 4px 6px; border-radius: 12px; color: #191f28; font-weight: 600; }
+  .switch-photos img { width: 100%; height: auto; border-radius: 8px; }
   .switch strong { display: block; font-size: 15px; line-height: 22.5px; color: #191f28; }
   .switch-thumb { display: flex; flex-direction: column; gap: 4px; flex: none; width: 44px; height: 64px; padding: 6px; border: 1px solid #e5e8eb; border-radius: 8px; background: #fff; }
   .switch-thumb i { border-radius: 2px; }

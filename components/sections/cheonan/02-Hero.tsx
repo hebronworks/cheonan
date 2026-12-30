@@ -1,6 +1,6 @@
 /* 02 Hero · 첫 화면 — 사진 위에 제목·설명·버튼(왼쪽 위)과 약력(오른쪽 아래)을 얹는다 [측정]
    사진 확대·기준점: content/attorneys.ts parkSangwoo.hero.photo / 문구: content/cheonan.ts hero */
-import { CoverImage } from "@/components/ui/CoverImage";
+import { HeroCover } from "@/components/ui/HeroPhoto";
 import { Lines } from "@/components/ui/Lines";
 import { ButtonLink } from "@/components/ui/Button";
 import { hero } from "@/content/cheonan";
@@ -10,7 +10,7 @@ export function Hero() {
   return (
     <section id="hero" data-section="02 Hero" aria-labelledby="hero-title" className="hero relative overflow-hidden bg-page"
       style={{ aspectRatio: "var(--hero-ratio)" }}>
-      <CoverImage image={p.photo} priority />
+      <HeroCover />
 
       {/* 왼쪽 위: 제목 3줄 · 설명 · 버튼 (요소 간격 10px [확인]) */}
       <div className="relative flex flex-col items-start text-ink"
