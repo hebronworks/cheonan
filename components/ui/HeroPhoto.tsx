@@ -22,7 +22,7 @@ export function HeroCover() {
     <>
       <CoverImage image={image} priority />
       {/* 비교용 밝은 사진: 약력이 읽히도록 아래쪽만 어둡게 */}
-      {image !== hero.profile.photo && <div className="absolute inset-0 bg-[linear-gradient(transparent_58%,rgb(20_30_26/.72)_74%,rgb(20_30_26/.9))]" />}
+      {image !== hero.profile.photo && <div className="absolute inset-0 bg-[linear-gradient(transparent_54%,rgb(20_30_26/.6)_72%,rgb(20_30_26/.82))]" />}
     </>
   );
 }
