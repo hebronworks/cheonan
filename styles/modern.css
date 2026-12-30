@@ -79,8 +79,8 @@
 [data-photo]:not([data-photo="1"]) .t-hero-person { margin-top: 8px; }
 [data-photo]:not([data-photo="1"]) .t-hero-photo { overflow: visible; background: none; }
 [data-photo]:not([data-photo="1"]) .t-hero-photo img { width: calc(100% * var(--zoom)); max-width: none; margin: calc(-100% * var(--zoom) * var(--head) + 6px) 0 0 var(--x); mask-image: none; }
-[data-photo]:not([data-photo="1"]) .t-hero-photo::before { content: ""; position: absolute; inset: -700px 0 auto; height: 760px; background: linear-gradient(rgb(28 32 40 / .84), rgb(28 32 40 / .74) 600px, transparent); }
-[data-photo]:not([data-photo="1"]) .t-hero-photo::after { inset: 0; aspect-ratio: auto; background: linear-gradient(transparent 50%, color-mix(in srgb, var(--navy) calc(100% * var(--shade)), transparent) 72%, color-mix(in srgb, var(--navy) 88%, transparent)); }
+[data-photo]:not([data-photo="1"]) .t-hero-photo::before { content: ""; position: absolute; z-index: 1; inset: -700px 0 auto; height: 760px; background: linear-gradient(rgb(28 32 40 / .84), rgb(28 32 40 / .74) 600px, transparent); }
+[data-photo]:not([data-photo="1"]) .t-hero-photo::after { z-index: 1; inset: 0; aspect-ratio: auto; background: linear-gradient(transparent 50%, color-mix(in srgb, var(--navy) calc(100% * var(--shade)), transparent) 72%, color-mix(in srgb, var(--navy) 88%, transparent)); }
 [data-photo]:not([data-photo="1"]) .t-hero-profile { margin-top: 75%; margin-bottom: 20px; }
 .t-hero h1 { font-size: clamp(25px, 7.7vw, 38px); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .t-hero .mark { color: var(--on-accent); }
