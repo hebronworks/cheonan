@@ -13,7 +13,7 @@ export function Consultation({ id, name }: { id: string; name: string }) {
         <SectionHeading id={`${id}-title`} pre={c.pre} title={c.title} />
       </Reveal>
       <div className="px-[var(--inner-x)]">
-        <ConsultForm />
+        <ConsultForm id={id} />
       </div>
     </Section>
   );

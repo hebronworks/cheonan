@@ -1,7 +1,8 @@
 "use client";
 
-import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { styleSwitch as copy } from "@/content/cheonan";
+import { markVisited } from "@/lib/visited";
 
 type Style = "1" | "2" | "3" | "4";
 const sections = () => [...document.querySelectorAll<HTMLElement>("main > section, main footer")];
@@ -18,6 +19,8 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
     const asked = new URLSearchParams(location.search).get("style");
     if (asked === "2" || asked === "3" || asked === "4") setStyle(asked);
   }, []);
+
+  useEffect(markVisited, []);
 
   // 바꾸기 전에 보던 섹션을 그대로 보여 준다
   useLayoutEffect(() => {

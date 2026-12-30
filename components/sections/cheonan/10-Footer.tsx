@@ -1,6 +1,7 @@
 /* 10 Footer · 푸터 (원본 "Section 12") — 배경 rgb(34,49,42), 내부여백 50px 30px 50px 40px, 요소 간격 25px [확인]
    문구는 content/site.ts 에서 수정 */
 import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/content/site";
 
 export function Footer() {
@@ -27,13 +28,13 @@ export function Footer() {
           ))}
         </address>
         <p className="type-footer-text">
-          <a href={links.privacy.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          <Link href={links.privacy.href} className="underline underline-offset-2">
             {links.privacy.label}
-          </a>
+          </Link>
           {" | "}
-          <a href={links.disclaimer.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+          <Link href={links.disclaimer.href} className="underline underline-offset-2">
             {links.disclaimer.label}
-          </a>
+          </Link>
         </p>
         <p className="type-footer-text">{site.copyright}</p>
       </div>

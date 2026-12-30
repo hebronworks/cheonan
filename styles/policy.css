@@ -1,9 +1,10 @@
 /* 개인정보 처리방침·면책약관 */
 .policy { background: #fff; color: #191f28; }
-.policy header { display: flex; align-items: center; height: 64px; padding: 0 24px; border-bottom: 1px solid #e5e8eb; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
-.policy header a { padding: 10px 0; }
-.policy main { min-height: calc(100dvh - 64px); padding: 40px 24px 72px; }
-.policy h1 { font-size: 28px; line-height: 38px; font-weight: 700; letter-spacing: -.03em; }
+.policy header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 4px; height: 64px; padding: 0 24px 0 12px; border-bottom: 1px solid #e5e8eb; background: #fff; }
+.policy-back { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; }
+.policy-button { display: flex; align-items: center; justify-content: center; height: 56px; margin-top: 56px; border-radius: 12px; background: #27282b; color: #fff; font-size: 18px; font-weight: 700; }
+.policy main { min-height: calc(100dvh - 64px); padding: 8px 24px calc(48px + env(safe-area-inset-bottom)); }
+.policy h1 { font-size: 19px; line-height: 28px; font-weight: 700; letter-spacing: -.03em; }
 .policy section { margin-top: 32px; }
 .policy h2 { font-size: 19px; line-height: 28px; font-weight: 700; letter-spacing: -.02em; }
 .policy p, .policy li { margin-top: 8px; font-size: 17px; line-height: 28px; letter-spacing: -.02em; color: #333d4b; overflow-wrap: anywhere; }

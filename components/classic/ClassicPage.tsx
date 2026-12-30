@@ -3,6 +3,7 @@
   움직이는 효과를 쓰지 않는다. 문구·사진은 content/ 공용, 모양은 styles/classic.css
 */
 import Image from "next/image";
+import Link from "next/link";
 import { ConsultForm } from "@/components/ui/ConsultForm";
 import { Lines } from "@/components/ui/Lines";
 import { attorneys, caseResults, closing, consultation, header, hero, practiceAreas, reasons } from "@/content/cheonan";
@@ -26,7 +27,7 @@ function Consult({ id }: { id: string }) {
     <section id={id} className="c-section c-tint" aria-labelledby={`${id}-title`}>
       <p className="c-pre"><Lines lines={consultation.pre} /></p>
       <h2 id={`${id}-title`}><Lines lines={consultation.title} /></h2>
-      <div className="c-form"><ConsultForm /></div>
+      <div className="c-form"><ConsultForm id={id} /></div>
     </section>
   );
 }
@@ -114,9 +115,9 @@ export function ClassicPage() {
           <strong>{site.contact.title}</strong>
           <p>{site.contact.hours}</p>
           <p className="c-legal">
-            <a href={site.links.privacy.href} target="_blank" rel="noopener noreferrer">{site.links.privacy.label}</a>
+            <Link href={site.links.privacy.href}>{site.links.privacy.label}</Link>
             {" | "}
-            <a href={site.links.disclaimer.href} target="_blank" rel="noopener noreferrer">{site.links.disclaimer.label}</a>
+            <Link href={site.links.disclaimer.href}>{site.links.disclaimer.label}</Link>
             <br />{site.copyright}
           </p>
         </footer>
