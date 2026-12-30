@@ -88,7 +88,7 @@
 .c-photo { position: relative; background: #2b2d30; aspect-ratio: 1 / 1.02; margin-top: 24px; overflow: hidden; border-radius: 6px; }
 .c-photo img { max-width: none; height: auto; }
 .c-careers { margin-top: 20px; }
-.c-careers li { padding: 2px 0; font-size: clamp(18px, 5.2vw, 21px); line-height: 1.5; letter-spacing: -.03em; }
+.c-careers li { font-size: clamp(18px, 5.2vw, 21px); line-height: 1.4; letter-spacing: -.03em; }
 
 .c-reasons { margin-top: 32px; border-top: 3px solid var(--wood); text-align: left; }
 .c-reasons li { position: relative; padding: 28px 0 30px 52px; border-bottom: 1px solid var(--rule); }

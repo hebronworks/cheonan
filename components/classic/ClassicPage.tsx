@@ -16,8 +16,8 @@ const asset = (src: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}
 function Plaque({ person }: { person: Person }) {
   return (
     <div className="c-plaque">
-      {person.role && <span>{person.role}</span>}
       <strong>{person.displayName}</strong>
+      {person.role && <span>{person.role}</span>}
     </div>
   );
 }
