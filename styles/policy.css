@@ -10,3 +10,8 @@
 .policy p, .policy li { margin-top: 8px; font-size: 17px; line-height: 28px; letter-spacing: -.02em; color: #333d4b; overflow-wrap: anywhere; }
 .policy li { padding-left: 14px; text-indent: -14px; }
 .policy li::before { content: "• "; color: #6b7684; }
+
+/* 문의 완료 화면 (/submit) */
+.submit-done main { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh; text-align: center; }
+.submit-done h1 { margin-top: 28px; font-size: 26px; line-height: 38px; }
+.submit-done .policy-button { width: 100%; margin-top: 48px; }

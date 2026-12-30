@@ -20,7 +20,25 @@ const AGREE_BY_DEFAULT = true;
 const EMPTY: ConsultInput = { name: "", phone: "", message: "", agree: AGREE_BY_DEFAULT };
 
 /** 처리방침을 보고 돌아왔을 때 입력하던 내용을 되살린다. 이 탭의 메모리에만 두고 저장하지 않는다. */
-const drafts = new Map<string, ConsultInput>();const ENDPOINT = "https://script.google.com/macros/s/AKfycbz9kZ3nSJa7ZaLVD0otoAqfeXFiIZYrQyhiRzV4HFg_rTCPxQqJWTDHv5YccXcqUKVq/exec";
+const drafts = new Map<string, ConsultInput>();
+
+/** 접수 시트에 연결된 구글 앱스 스크립트 주소 */
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbz9kZ3nSJa7ZaLVD0otoAqfeXFiIZYrQyhiRzV4HFg_rTCPxQqJWTDHv5YccXcqUKVq/exec";
+
+/** 접수 후 이동하는 완료 화면. 광고·분석 도구의 페이지 조회로 전환을 셀 수 있게 새로 불러온다 */
+const DONE_URL = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/submit${process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1" ? "/" : ""}`;
+/** 폼이 뜬 뒤 이보다 빨리 제출하면 봇으로 보고 보내지 않는다 */
+const MIN_FILL_MS = 2000;
+
+/** 접속 IP (스팸 확인용). 못 가져와도 접수는 진행한다 */
+async function getIp(): Promise<string> {
+  try {
+    const res = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(3000) });
+    return (await res.json()).ip || "";
+  } catch {
+    return "";
+  }
+}
 
 export function ConsultForm({ id }: { id: string }) {
   const uid = useId();
@@ -34,6 +52,10 @@ export function ConsultForm({ id }: { id: string }) {
 
   useEffect(() => {
     startedAt.current = Date.now();
+    // 완료 화면에서 뒤로 왔을 때 '전송 중'으로 멈춰 있지 않게 한다
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) setStatus("idle"); };
+    addEventListener("pageshow", onShow);
+    return () => removeEventListener("pageshow", onShow);
   }, []);
 
   useEffect(() => {
@@ -55,18 +77,38 @@ export function ConsultForm({ id }: { id: string }) {
       document.getElementById(`${uid}-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
-if (honeypot.current?.value) { setStatus("success"); setValues(EMPTY); return; } setStatus("sending");
+    // 사람에게 안 보이는 칸이 채워졌으면 봇: 보내지 않고, 완료 화면(전환 집계)으로도 넘기지 않는다
+    if (honeypot.current?.value) {
+      setStatus("success");
+      setValues(EMPTY);
+      return;
+    }
+    if (Date.now() - startedAt.current < MIN_FILL_MS) {
+      setErrorMsg(copy.errors.too_fast);
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
     setErrorMsg("");
     try {
-      const params = new URLSearchParams(window.location.search); let ip = ""; try { const ipRes = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(3000) }); const ipData = await ipRes.json(); ip = ipData.ip || ""; } catch { ip = ""; } await fetch(ENDPOINT, {
-        method: "POST", mode: "no-cors",
+      const params = new URLSearchParams(location.search);
+      const from = (key: string) => params.get(key) ?? "";
+      const ip = await getIp();
+      // no-cors 라 응답을 읽지 못한다. 전송이 끝난 것까지만 알 수 있고, 시트에 적혔는지는 알 수 없다
+      await fetch(ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
         headers: { "content-type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ ...values, ip, page: "천안 변호사", style: params.get("style") || "", photo: params.get("photo") || "", gclid: params.get("gclid") || "", utm_source: params.get("utm_source") || "" }),
+        body: JSON.stringify({
+          ...values, ip, page: "천안 변호사",
+          style: from("style"), photo: from("photo"), gclid: from("gclid"), utm_source: from("utm_source"),
+        }),
+        signal: AbortSignal.timeout(15000),
       });
-      setStatus("success");
-        setValues(EMPTY);
-        // TODO(운영자 확인): 기존 제출 후 이동 주소(/submit 등)와 전환 이벤트 연결 여부
-} catch {
+      setValues(EMPTY);
+      location.assign(DONE_URL);
+      return;
+    } catch {
       setErrorMsg(copy.errors.network);
       setStatus("error");
     }
