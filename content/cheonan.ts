@@ -188,3 +188,13 @@ export const styleSwitch = {
     { id: "5", name: "스타일 5", note: "사진 아래 명패" },
   ] as { id: "1" | "2" | "3" | "4" | "5"; name: string; note: string }[],
 };
+
+/** 비교 버튼 (첫 화면 사진) — 사진 파일은 content/attorneys.ts 의 hero.photoOptions */
+export const photoSwitch = {
+  title: "첫 화면 사진",
+  items: [
+    { id: "1", name: "기존", label: "지금 쓰는 사진", thumb: "/images/cheonan/thumb-hero-studio.webp", thumbStyle1: "/images/cheonan/thumb-hero-office.webp" },
+    { id: "2", name: "창가", label: "창가에 선 사진", thumb: "/images/cheonan/thumb-hero-window.webp" },
+    { id: "3", name: "책상", label: "책상에 앉은 사진", thumb: "/images/cheonan/thumb-hero-desk.webp" },
+  ] as { id: "1" | "2" | "3"; name: string; label: string; thumb: string; thumbStyle1?: string }[],
+};

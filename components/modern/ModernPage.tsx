@@ -6,6 +6,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ConsultForm } from "@/components/ui/ConsultForm";
+import { HeroPhoto } from "@/components/ui/HeroPhoto";
 import { Lines } from "@/components/ui/Lines";
 import { Reveal } from "@/components/ui/Reveal";
 import { attorneys, caseResults, closing, consultation, hero, practiceAreas, reasons } from "@/content/cheonan";
@@ -56,11 +57,7 @@ export function ModernPage({ theme }: { theme?: "old" }) {
           <p className="t-hero-lead"><Lines lines={hero.lead} strongClass="font-bold" /></p>
           <a className="t-button" href={hero.cta.href}>{hero.cta.label}</a>
           <div className="t-hero-person">
-            {hero.profile.bannerPhoto.src && (
-              <div className="t-hero-photo">
-                <Image src={asset(hero.profile.bannerPhoto.src)} alt={hero.profile.bannerPhoto.alt} width={1500} height={2005} sizes="(max-width: 500px) 100vw, 500px" priority />
-              </div>
-            )}
+            <div className="t-hero-photo"><HeroPhoto /></div>
             <div className="t-hero-profile">
               <strong>{hero.profile.label}</strong>
               <ul>{hero.profile.careers.map((c) => <li key={c}>{c}</li>)}</ul>

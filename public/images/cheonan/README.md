@@ -11,6 +11,9 @@
 | attorney-park-seungsoo.png ✅ | 06 박승수 프로필 (원본 799×1198, 배경 투명) | content/attorneys.ts → parkSeungsoo.portrait |
 | hero-park-sangwoo-studio.webp ✅ | 스타일 2~5 첫 화면·박상우 소개 (운영자 제공 7_1) | content/attorneys.ts → parkSangwoo.hero.bannerPhoto |
 | profile-park-seungsoo-studio.webp ✅ | 스타일 2~5 박승수 소개 (운영자 제공 6_1) | content/attorneys.ts → parkSeungsoo.photo |
+| hero-park-sangwoo-window.webp ✅ | 첫 화면 사진 비교 2번 (운영자 제공, 머리 위 하늘·창틀만 위로 늘림) | content/attorneys.ts → parkSangwoo.hero.photoOptions |
+| hero-park-sangwoo-desk.webp ✅ | 첫 화면 사진 비교 3번 (운영자 제공, 좌우만 자름) | content/attorneys.ts → parkSangwoo.hero.photoOptions |
+| thumb-hero-*.webp | 사진 비교 버튼의 작은 사진 | content/cheonan.ts → photoSwitch |
 | case-001.jpg … | 05 사례 카드 | content/cheonan.ts → caseResults.cases |
 
 이용 권한이 확인된 원본만 사용한다. Framer 내부 자산 주소는 쓰지 않는다.

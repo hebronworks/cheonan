@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ConsultForm } from "@/components/ui/ConsultForm";
 import { CaseTicker } from "@/components/modern/CaseTicker";
+import { HeroPhoto } from "@/components/ui/HeroPhoto";
 import { Lines } from "@/components/ui/Lines";
 import { attorneys, caseResults, closing, consultation, header, hero, practiceAreas, reasons } from "@/content/cheonan";
 import type { Person } from "@/content/attorneys";
@@ -41,11 +42,7 @@ function StudioIntro() {
       <p className="c-lead"><Lines lines={hero.lead} strongClass="font-bold" /></p>
       <a className="c-button" href={hero.cta.href}>{hero.cta.label}</a>
       <div className="c-hero-person">
-        <div className="c-hero-photo">
-          {hero.profile.bannerPhoto.src && (
-            <Image src={asset(hero.profile.bannerPhoto.src)} alt={hero.profile.bannerPhoto.alt} width={1500} height={2005} sizes="(max-width: 500px) 100vw, 500px" priority />
-          )}
-        </div>
+        <div className="c-hero-photo"><HeroPhoto /></div>
         <div className="c-hero-profile">
           <strong>{hero.profile.label}</strong>
           <ul>{hero.profile.careers.map((c) => <li key={c}>{c}</li>)}</ul>
@@ -57,12 +54,9 @@ function StudioIntro() {
 
 /** 스타일 5 첫 화면: 증명사진과 명패, 흰 바탕에 가운데 문구. 약력은 넣지 않는다 */
 function PlaqueIntro() {
-  const photo = hero.profile.bannerPhoto;
   return (
     <section className="c-intro" aria-labelledby="hero-title">
-      <div className="c-intro-photo">
-        {photo.src && <Image src={asset(photo.src)} alt={photo.alt} width={1500} height={2005} sizes="(max-width: 500px) 100vw, 500px" priority />}
-      </div>
+      <div className="c-intro-photo"><HeroPhoto /></div>
       <Plaque person={attorneys.list[0]} roleFirst />
       <h1 id="hero-title"><Lines lines={hero.title} /></h1>
       <p className="c-lead"><Lines lines={hero.lead} strongClass="font-bold" /></p>
