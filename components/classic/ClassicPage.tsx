@@ -1,10 +1,11 @@
 /*
   스타일 4 · 어른들을 위한 스타일 — 큰 글씨, 또렷한 명암, 명조 제목, 책상 위 명패.
-  움직이는 효과를 쓰지 않는다. 문구·사진은 content/ 공용, 모양은 styles/classic.css
+  사례 카드(천천히 흐름) 말고는 움직이는 효과를 쓰지 않는다. 문구·사진은 content/ 공용, 모양은 styles/classic.css
 */
 import Image from "next/image";
 import Link from "next/link";
 import { ConsultForm } from "@/components/ui/ConsultForm";
+import { CaseTicker } from "@/components/modern/CaseTicker";
 import { Lines } from "@/components/ui/Lines";
 import { attorneys, caseResults, closing, consultation, header, hero, practiceAreas, reasons } from "@/content/cheonan";
 import type { Person } from "@/content/attorneys";
@@ -66,17 +67,10 @@ export function ClassicPage() {
 
         <Consult id="form" />
 
-        <section className="c-section" aria-labelledby="cases-title">
+        <section className="c-section c-cases" aria-labelledby="cases-title">
           <p className="c-pre"><Lines lines={caseResults.pre} /></p>
           <h2 id="cases-title"><Lines lines={caseResults.title} /></h2>
-          <ul className="c-cases">
-            {caseResults.items.map((c) => (
-              <li key={c.id}>
-                <span>{c.title.map((t) => <span key={t}>{t}</span>)}{c.note && <small>{c.note}</small>}</span>
-                <strong>{c.result}</strong>
-              </li>
-            ))}
-          </ul>
+          <CaseTicker speed={30} />
         </section>
 
         <section className="c-section c-tint c-people">
