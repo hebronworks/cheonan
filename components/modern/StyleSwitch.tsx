@@ -3,7 +3,7 @@
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { styleSwitch as copy } from "@/content/cheonan";
 
-type Style = "1" | "2" | "3";
+type Style = "1" | "2" | "3" | "4";
 const sections = () => [...document.querySelectorAll<HTMLElement>("main > section, main footer")];
 
 /**
@@ -16,7 +16,7 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
 
   useLayoutEffect(() => {
     const asked = new URLSearchParams(location.search).get("style");
-    if (asked === "2" || asked === "3") setStyle(asked);
+    if (asked === "2" || asked === "3" || asked === "4") setStyle(asked);
   }, []);
 
   // 바꾸기 전에 보던 섹션을 그대로 보여 준다

@@ -13,11 +13,14 @@ type FieldKey = "name" | "phone" | "message";
  * 상단(04)·하단(08)에서 함께 쓰는 공통 상담 폼.
  * 순서: 개인정보 동의 → 성함* → 연락처* → 남기실 말씀 → 문의 제출
  * 문구는 content/cheonan.ts 의 form 에서 바꾼다. 인스턴스마다 useId 로 입력 id 가 겹치지 않는다.
- * 동의 체크는 기본 해제 상태(사용자가 직접 체크해야 함).
+ * 동의 체크는 운영자 요청으로 처음부터 켜져 있다. 직접 체크하게 하려면 AGREE_BY_DEFAULT 를 false 로 바꾼다.
  */
+const AGREE_BY_DEFAULT = true;
+const EMPTY: ConsultInput = { name: "", phone: "", message: "", agree: AGREE_BY_DEFAULT };
+
 export function ConsultForm() {
   const uid = useId();
-  const [values, setValues] = useState<ConsultInput>({ name: "", phone: "", message: "", agree: false });
+  const [values, setValues] = useState<ConsultInput>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -61,7 +64,7 @@ export function ConsultForm() {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok === true) {
         setStatus("success");
-        setValues({ name: "", phone: "", message: "", agree: false });
+        setValues(EMPTY);
         // TODO(운영자 확인): 기존 제출 후 이동 주소(/submit 등)와 전환 이벤트 연결 여부
       } else {
         if (data.fields) setErrors(data.fields);

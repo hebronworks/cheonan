@@ -8,12 +8,12 @@
 import type { ImageAsset } from "./types";
 
 /**
- * [임시] 사무소 이름. 이름이 정해지면 아래 두 줄만 바꾸면 모든 스타일과 푸터에 함께 반영된다.
+ * [임시] 사무소 이름. 이름이 정해지면 office 한 줄만 바꾸면 모든 스타일과 푸터에 함께 반영된다.
  * 바꾸기 전 이름: office "법률사무소 피앤엘", partner "법무법인 피앤엘"
  */
 export const firm = {
   office: "법률사무소 ○○○",
-  partner: "법무법인 ○○○",
+  partner: "법무법인 지킴", // 박승수 변호사 소속 (2026-12-30 운영자 확인),
 };
 
 export const site = {

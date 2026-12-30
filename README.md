@@ -20,7 +20,7 @@ content/types.ts                콘텐츠 형식 (줄·강조·이미지)
 styles/tokens.css               색·폰트·글자 스타일·섹션 여백 ([확인]/[임시] 표기)
 components/layout/              MobileShell(500px 열), FixedColumn, FloatingCta, Section
 components/sections/cheonan/    01-Header … 10-Footer
-components/modern/              스타일 2(새로운 스타일)와 비교 버튼 — 모양은 styles/modern.css, 문구는 content/ 공용
+components/modern/              스타일 2·3(3은 색만 다름)과 비교 버튼 — 모양은 styles/modern.css, 문구는 content/ 공용
 components/ui/                  Button, ProfileCard, CaseCard, Media, Lines, ConsultForm, Reveal
 lib/consult.ts                  폼 검증 (클라이언트·서버 공통)
 app/api/consult/route.ts        상담 접수 API
@@ -62,7 +62,7 @@ docs/EDITING.md                 비개발자용 수정 안내서
 |---|---|---|
 | 01 상단 바 | 높이·로고·버튼 구성 [임시] (현재 글자 로고만) | 상단 바 캡처, 로고 원본 |
 | 05 사례 | 전체 문구가 보인 카드 1장만 넣음 | 사례 카드 전체 목록(제목·설명·결과) |
-| 04/08 폼 | 캡처는 동의 체크가 미리 켜진 상태 — 개인정보 동의는 직접 체크해야 하므로 기본 해제로 둠 / 입력 글자 16px(캡처 약 14px, iOS 자동 확대 방지) | 운영자 확인 |
+| 04/08 폼 | 동의 체크는 운영자 요청(2026-12-30)으로 기본 켜짐 — `ConsultForm.tsx` 의 `AGREE_BY_DEFAULT` / 입력 글자 16px(캡처 약 14px, iOS 자동 확대 방지) | 운영자 확인 |
 | 줄바꿈 | 원본은 단어 중간에서 줄이 바뀌는 곳이 있음(예: "하겠습니/다.") → 단어 단위로 바꿈 | 운영자 확인 |
 | 푸터 | 'P&L' 로고가 글자로 대신 표시됨 | 로고 원본 |
 | 히어로 | 440px 미만에서는 사진 위 글자를 같은 비율로 축소(원본 390px 동작 미확인) | 390px 캡처 |

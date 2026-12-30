@@ -1,5 +1,5 @@
 /*
-  스타일 3 · 어른들을 위한 스타일 — 큰 글씨, 또렷한 명암, 명조 제목, 책상 위 명패.
+  스타일 4 · 어른들을 위한 스타일 — 큰 글씨, 또렷한 명암, 명조 제목, 책상 위 명패.
   움직이는 효과를 쓰지 않는다. 문구·사진은 content/ 공용, 모양은 styles/classic.css
 */
 import Image from "next/image";
@@ -32,7 +32,6 @@ function Consult({ id }: { id: string }) {
 }
 
 export function ClassicPage() {
-  const lead = attorneys.list[0];
   return (
     <div className="classic app-column" id="top">
       <header className="c-header">
@@ -41,15 +40,20 @@ export function ClassicPage() {
       </header>
       <main>
         <section className="c-hero" aria-labelledby="hero-title">
-          <div className="c-hero-photo">
-            {hero.profile.deskPhoto.src && (
-              <Image src={asset(hero.profile.deskPhoto.src)} alt={hero.profile.deskPhoto.alt} width={1455} height={2577} sizes="(max-width: 500px) 150vw, 750px" priority />
-            )}
-          </div>
-          <Plaque person={lead} />
           <h1 id="hero-title"><Lines lines={hero.title} /></h1>
           <p className="c-lead"><Lines lines={hero.lead} strongClass="font-bold" /></p>
           <a className="c-button" href={hero.cta.href}>{hero.cta.label}</a>
+          <div className="c-hero-person">
+            <div className="c-hero-photo">
+              {hero.profile.bannerPhoto.src && (
+                <Image src={asset(hero.profile.bannerPhoto.src)} alt={hero.profile.bannerPhoto.alt} width={1500} height={2005} sizes="(max-width: 500px) 100vw, 500px" priority />
+              )}
+            </div>
+            <div className="c-hero-profile">
+              <strong>{hero.profile.label}</strong>
+              <ul>{hero.profile.careers.map((c) => <li key={c}>{c}</li>)}</ul>
+            </div>
+          </div>
         </section>
 
         <section className="c-section" aria-labelledby="practice-title">
@@ -67,7 +71,7 @@ export function ClassicPage() {
           <ul className="c-cases">
             {caseResults.items.map((c) => (
               <li key={c.id}>
-                <span>{c.title.join(" ")}{c.note && <small>{c.note}</small>}</span>
+                <span>{c.title.map((t) => <span key={t}>{t}</span>)}{c.note && <small>{c.note}</small>}</span>
                 <strong>{c.result}</strong>
               </li>
             ))}
@@ -79,7 +83,7 @@ export function ClassicPage() {
             <div key={p.id}>
               {p.affiliation && <h2 data-size={p.affiliationStyle}>{p.affiliation}</h2>}
               <div className="c-photo">
-                {p.photo.src && <Image src={asset(p.photo.src)} alt={p.photo.alt} width={1000} height={1500} sizes="500px" />}
+                {p.photo.src && <Image src={asset(p.photo.src)} alt={p.photo.alt} width={1200} height={1700} sizes="540px" style={p.photoCrop} />}
               </div>
               <Plaque person={p} />
               <ul className="c-careers">{p.careers.map((c) => <li key={c}>{c}</li>)}</ul>
