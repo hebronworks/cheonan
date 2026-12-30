@@ -61,19 +61,20 @@
 }
 
 /* 첫 화면: 왼쪽 위 문구·버튼, 그 아래 인물, 오른쪽 아래 약력. 바탕색은 증명사진 배경색에 맞춰 사진이 이어져 보인다 */
-.t-hero { position: relative; isolation: isolate; margin-top: -64px; padding: 104px 24px 0; overflow: hidden; background: #272828; color: #fff; }
-.t-hero-person { position: relative; z-index: -1; margin: -1% -24px 0; }
-.t-hero-photo { position: relative; aspect-ratio: 1 / 1.33; overflow: hidden; }
+.t-hero { position: relative; isolation: isolate; margin-top: -64px; padding: 92px 24px 0; overflow: hidden; background: #272828; color: #fff; }
+.t-hero-person { position: relative; z-index: -1; display: flow-root; margin: -12% -24px 0; }
+.t-hero-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(transparent 60%, var(--navy) 92%); }
 .t-hero-photo img { width: 100%; height: auto; mask-image: linear-gradient(transparent, #000 9%); animation: t-fade 1s var(--ease) .1s backwards; }
-.t-hero-photo::after { content: ""; position: absolute; inset: 0 0 -2px; background: linear-gradient(var(--navy-0) 53%, color-mix(in srgb, var(--navy) 62%, transparent) 72%, color-mix(in srgb, var(--navy) 90%, transparent) 88%, var(--navy)); }
-.t-hero-profile { position: absolute; right: 24px; bottom: 36px; animation: t-rise .8s var(--ease) .5s backwards; }
+.t-hero-photo::after { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 1500 / 2005; background: linear-gradient(color-mix(in srgb, var(--navy) 0%, transparent) 53%, color-mix(in srgb, var(--navy) 68%, transparent) 64%, color-mix(in srgb, var(--navy) 90%, transparent) 78%, var(--navy) 92%); }
+/* 이름은 넥타이 매듭 높이(사진 너비의 79%)에서 시작하고, 섹션 높이는 약력 길이에 맞춰진다 */
+.t-hero-profile { width: fit-content; margin: 79% 24px 28px auto; animation: t-rise .8s var(--ease) .5s backwards; }
 .t-hero-profile strong { display: block; margin-bottom: 6px; font-size: clamp(18px, 5.1vw, 23px); line-height: 1.4; font-weight: 700; letter-spacing: -.03em; }
 .t-hero-profile li { font-size: clamp(13px, 3.7vw, 17px); line-height: 1.5; letter-spacing: -.03em; color: var(--on-body); }
 .t-hero-profile li::before { content: "• "; color: var(--on-accent); }
 .t-hero h1 { font-size: clamp(25px, 7.7vw, 38px); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .t-hero .mark { color: var(--on-accent); }
-.t-hero-lead { margin-top: 14px; font-size: clamp(16px, 4.7vw, 21px); line-height: 1.5; letter-spacing: -.02em; color: var(--on-body); }
-.t-hero .t-button { width: 168px; height: 52px; margin-top: 22px; box-shadow: 0 8px 24px rgb(0 0 0 / .32); }
+.t-hero-lead { margin-top: 10px; font-size: clamp(16px, 4.7vw, 21px); line-height: 1.5; letter-spacing: -.02em; color: var(--on-body); }
+.t-hero .t-button { width: 168px; height: 52px; margin-top: 18px; box-shadow: 0 8px 24px rgb(0 0 0 / .32); }
 .t-hero :focus-visible, .t-header[data-solid="false"] :focus-visible, .t-dark :focus-visible, .t-footer :focus-visible { outline-color: #fff; }
 .t-hero h1, .t-hero-lead, .t-hero .t-button { animation: t-rise .8s var(--ease) .15s backwards; }
 .t-hero-lead { animation-delay: .3s; }
