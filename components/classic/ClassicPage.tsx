@@ -55,13 +55,13 @@ function StudioIntro() {
   );
 }
 
-/** 스타일 5 첫 화면: 사무실 사진과 명패, 흰 바탕에 가운데 문구. 약력은 넣지 않는다 */
-function OfficeIntro() {
-  const photo = hero.profile.deskPhoto;
+/** 스타일 5 첫 화면: 증명사진과 명패, 흰 바탕에 가운데 문구. 약력은 넣지 않는다 */
+function PlaqueIntro() {
+  const photo = hero.profile.bannerPhoto;
   return (
-    <section className="c-office" aria-labelledby="hero-title">
-      <div className="c-office-photo">
-        {photo.src && <Image src={asset(photo.src)} alt={photo.alt} width={1455} height={2577} sizes="(max-width: 500px) 150vw, 750px" priority />}
+    <section className="c-intro" aria-labelledby="hero-title">
+      <div className="c-intro-photo">
+        {photo.src && <Image src={asset(photo.src)} alt={photo.alt} width={1500} height={2005} sizes="(max-width: 500px) 100vw, 500px" priority />}
       </div>
       <Plaque person={attorneys.list[0]} roleFirst />
       <h1 id="hero-title"><Lines lines={hero.title} /></h1>
@@ -71,7 +71,7 @@ function OfficeIntro() {
   );
 }
 
-export function ClassicPage({ intro }: { intro?: "office" }) {
+export function ClassicPage({ intro }: { intro?: "plaque" }) {
   return (
     <div className="classic app-column" id="top">
       <header className="c-header">
@@ -79,7 +79,7 @@ export function ClassicPage({ intro }: { intro?: "office" }) {
         {header.cta && <a className="c-header-cta" href={header.cta.href}>{header.cta.label}</a>}
       </header>
       <main>
-        {intro === "office" ? <OfficeIntro /> : <StudioIntro />}
+        {intro === "plaque" ? <PlaqueIntro /> : <StudioIntro />}
 
         <section className="c-section" aria-labelledby="practice-title">
           <p className="c-pre"><Lines lines={practiceAreas.intro} /></p>
