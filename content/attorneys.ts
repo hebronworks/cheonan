@@ -60,17 +60,11 @@ export const parkSangwoo = {
   /** 02 Hero(첫 화면)에 쓰는 박상우 대표 정보 — 원본 첫 화면 문구 그대로 */
   hero: {
     label: "박상우 대표변호사",
-    /** 스타일 2~4 첫 화면 사진 (원본 증명사진) */
+    /** 스타일 2~5 첫 화면 사진 (원본 증명사진) */
     bannerPhoto: {
       src: "/images/cheonan/hero-park-sangwoo-studio.webp",
       alt: "박상우 대표변호사",
       ratio: "1500 / 2005",
-    } as ImageAsset,
-    /** 스타일 5 첫 화면 사진 */
-    deskPhoto: {
-      src: "/images/cheonan/hero-park-sangwoo-desk.webp",
-      alt: "사무실 책상에 앉은 박상우 대표변호사",
-      ratio: "1455 / 2577",
     } as ImageAsset,
     photo: {
       src: "/images/cheonan/hero-park-sangwoo-office.png", // 원본 864×1413

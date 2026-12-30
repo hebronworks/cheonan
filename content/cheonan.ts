@@ -185,6 +185,6 @@ export const styleSwitch = {
     { id: "2", name: "스타일 2", note: "새로운 스타일" },
     { id: "3", name: "스타일 3", note: "2와 같고 색만 다름" },
     { id: "4", name: "스타일 4", note: "어른들을 위한" },
-    { id: "5", name: "스타일 5", note: "사무실 사진" },
+    { id: "5", name: "스타일 5", note: "사진 아래 명패" },
   ] as { id: "1" | "2" | "3" | "4" | "5"; name: string; note: string }[],
 };
