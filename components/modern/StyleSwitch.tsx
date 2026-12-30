@@ -4,7 +4,7 @@ import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "re
 import { styleSwitch as copy } from "@/content/cheonan";
 import { markVisited } from "@/lib/visited";
 
-type Style = "1" | "2" | "3" | "4";
+type Style = "1" | "2" | "3" | "4" | "5";
 const sections = () => [...document.querySelectorAll<HTMLElement>("main > section, main footer")];
 
 /**
@@ -17,7 +17,7 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
 
   useLayoutEffect(() => {
     const asked = new URLSearchParams(location.search).get("style");
-    if (asked === "2" || asked === "3" || asked === "4") setStyle(asked);
+    if (asked === "2" || asked === "3" || asked === "4" || asked === "5") setStyle(asked);
   }, []);
 
   useEffect(markVisited, []);

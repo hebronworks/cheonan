@@ -1,5 +1,5 @@
 /*
-  스타일 4 · 어른들을 위한 스타일 — 큰 글씨, 또렷한 명암, 명조 제목, 책상 위 명패.
+  스타일 4·5(5는 첫 화면만 다름) · 어른들을 위한 스타일 — 큰 글씨, 또렷한 명암, 명조 제목, 책상 위 명패.
   사례 카드(천천히 흐름) 말고는 움직이는 효과를 쓰지 않는다. 문구·사진은 content/ 공용, 모양은 styles/classic.css
 */
 import Image from "next/image";
@@ -14,9 +14,9 @@ import { site } from "@/content/site";
 const asset = (src: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}`;
 
 /** 책상 위 명패 */
-function Plaque({ person }: { person: Person }) {
+function Plaque({ person, roleFirst = false }: { person: Person; roleFirst?: boolean }) {
   return (
-    <div className="c-plaque">
+    <div className={`c-plaque ${roleFirst ? "flex-row-reverse" : ""}`}>
       <strong>{person.displayName}</strong>
       {person.role && <span>{person.role}</span>}
     </div>
@@ -33,7 +33,45 @@ function Consult({ id }: { id: string }) {
   );
 }
 
-export function ClassicPage() {
+/** 스타일 4 첫 화면: 증명사진 위에 문구와 약력 */
+function StudioIntro() {
+  return (
+    <section className="c-hero" aria-labelledby="hero-title">
+      <h1 id="hero-title"><Lines lines={hero.title} /></h1>
+      <p className="c-lead"><Lines lines={hero.lead} strongClass="font-bold" /></p>
+      <a className="c-button" href={hero.cta.href}>{hero.cta.label}</a>
+      <div className="c-hero-person">
+        <div className="c-hero-photo">
+          {hero.profile.bannerPhoto.src && (
+            <Image src={asset(hero.profile.bannerPhoto.src)} alt={hero.profile.bannerPhoto.alt} width={1500} height={2005} sizes="(max-width: 500px) 100vw, 500px" priority />
+          )}
+        </div>
+        <div className="c-hero-profile">
+          <strong>{hero.profile.label}</strong>
+          <ul>{hero.profile.careers.map((c) => <li key={c}>{c}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** 스타일 5 첫 화면: 사무실 사진과 명패, 흰 바탕에 가운데 문구. 약력은 넣지 않는다 */
+function OfficeIntro() {
+  const photo = hero.profile.deskPhoto;
+  return (
+    <section className="c-office" aria-labelledby="hero-title">
+      <div className="c-office-photo">
+        {photo.src && <Image src={asset(photo.src)} alt={photo.alt} width={1455} height={2577} sizes="(max-width: 500px) 150vw, 750px" priority />}
+      </div>
+      <Plaque person={attorneys.list[0]} roleFirst />
+      <h1 id="hero-title"><Lines lines={hero.title} /></h1>
+      <p className="c-lead"><Lines lines={hero.lead} strongClass="font-bold" /></p>
+      <a className="c-button" href={hero.cta.href}>{hero.cta.label}</a>
+    </section>
+  );
+}
+
+export function ClassicPage({ intro }: { intro?: "office" }) {
   return (
     <div className="classic app-column" id="top">
       <header className="c-header">
@@ -41,22 +79,7 @@ export function ClassicPage() {
         {header.cta && <a className="c-header-cta" href={header.cta.href}>{header.cta.label}</a>}
       </header>
       <main>
-        <section className="c-hero" aria-labelledby="hero-title">
-          <h1 id="hero-title"><Lines lines={hero.title} /></h1>
-          <p className="c-lead"><Lines lines={hero.lead} strongClass="font-bold" /></p>
-          <a className="c-button" href={hero.cta.href}>{hero.cta.label}</a>
-          <div className="c-hero-person">
-            <div className="c-hero-photo">
-              {hero.profile.bannerPhoto.src && (
-                <Image src={asset(hero.profile.bannerPhoto.src)} alt={hero.profile.bannerPhoto.alt} width={1500} height={2005} sizes="(max-width: 500px) 100vw, 500px" priority />
-              )}
-            </div>
-            <div className="c-hero-profile">
-              <strong>{hero.profile.label}</strong>
-              <ul>{hero.profile.careers.map((c) => <li key={c}>{c}</li>)}</ul>
-            </div>
-          </div>
-        </section>
+        {intro === "office" ? <OfficeIntro /> : <StudioIntro />}
 
         <section className="c-section" aria-labelledby="practice-title">
           <p className="c-pre"><Lines lines={practiceAreas.intro} /></p>
