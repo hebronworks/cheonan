@@ -23,12 +23,14 @@ import { Closing } from "@/components/sections/cheonan/09-Closing";
 import { Footer } from "@/components/sections/cheonan/10-Footer";
 import { ModernPage } from "@/components/modern/ModernPage";
 import { ClassicPage } from "@/components/classic/ClassicPage";
+import { MAIN_STYLE, isStyle } from "@/lib/style";
 import { StyleSwitch } from "@/components/modern/StyleSwitch";
 
 export const metadata: Metadata = {
   title: site.defaultTitle,
   description: site.defaultDescription,
-  alternates: { canonical: "/cheonan" },
+  // 비교 기간에는 스타일별 주소가 여러 개라 대표 주소를 두지 않는다 (검색 노출도 꺼져 있음)
+  ...(process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1" ? {} : { alternates: { canonical: "/cheonan" } }),
 };
 
 // 표시 순서는 원본 모바일 화면 기준
@@ -63,6 +65,7 @@ function OriginalPage() {
 }
 
 /** 다섯 스타일을 비교하는 동안만 StyleSwitch 를 쓴다. 정해지면 고른 쪽만 남긴다 */
-export default function CheonanPage() {
-  return <StyleSwitch pages={{ "1": <OriginalPage />, "2": <ModernPage />, "3": <ModernPage theme="old" />, "4": <ClassicPage />, "5": <ClassicPage intro="plaque" /> }} />;
+export default async function CheonanPage({ params }: { params?: Promise<{ style?: string }> }) {
+  const style = (await params)?.style;
+  return <StyleSwitch initial={isStyle(style) ? style : MAIN_STYLE} pages={{ "1": <OriginalPage />, "2": <ModernPage />, "3": <ModernPage theme="old" />, "4": <ClassicPage />, "5": <ClassicPage intro="plaque" /> }} />;
 }
