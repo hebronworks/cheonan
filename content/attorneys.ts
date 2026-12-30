@@ -37,7 +37,7 @@ export const parkSangwoo = {
   name: "박상우",
   displayName: "박 상 우",
   role: "대표 변호사",
-  affiliation: `천안 ${firm.office}`,
+  affiliation: firm.office,
   affiliationStyle: "main",
   portrait: {
     src: "/images/cheonan/attorney-park-sangwoo.png", // 원본 800×1120

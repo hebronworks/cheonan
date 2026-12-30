@@ -133,15 +133,8 @@ export function ModernPage({ theme }: { theme?: "old" }) {
 
         <Consult id="form-bottom" />
 
-        <section className="t-section">
-          <Reveal>
-            <p className="t-pre"><Lines lines={closing.together.pre} /></p>
-            <h2><Lines lines={closing.together.title} /></h2>
-          </Reveal>
-        </section>
-
         <section className="t-dark t-closing">
-          <Reveal><p><Lines lines={closing.message} /></p></Reveal>
+          <Reveal><p><Lines lines={closing.message} /></p><p className="t-sign">{closing.sign}</p></Reveal>
         </section>
 
         <footer className="t-footer">
@@ -150,12 +143,11 @@ export function ModernPage({ theme }: { theme?: "old" }) {
           <p>
             <a href={site.links.privacy.href} target="_blank" rel="noopener noreferrer">{site.links.privacy.label}</a>
             {" | "}
-            {site.links.disclaimer.href ? <a href={site.links.disclaimer.href}>{site.links.disclaimer.label}</a> : site.links.disclaimer.label}
+            <a href={site.links.disclaimer.href} target="_blank" rel="noopener noreferrer">{site.links.disclaimer.label}</a>
           </p>
           <p>{site.copyright}</p>
           <strong>{site.contact.title}</strong>
           <p>{site.contact.hours}</p>
-          <p>{site.contact.emailLabel} <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
         </footer>
       </main>
     </div>

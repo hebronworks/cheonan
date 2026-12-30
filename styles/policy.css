@@ -1,0 +1,11 @@
+/* 개인정보 처리방침·면책약관 */
+.policy { background: #fff; color: #191f28; }
+.policy header { display: flex; align-items: center; height: 64px; padding: 0 24px; border-bottom: 1px solid #e5e8eb; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+.policy header a { padding: 10px 0; }
+.policy main { min-height: calc(100dvh - 64px); padding: 40px 24px 72px; }
+.policy h1 { font-size: 28px; line-height: 38px; font-weight: 700; letter-spacing: -.03em; }
+.policy section { margin-top: 32px; }
+.policy h2 { font-size: 19px; line-height: 28px; font-weight: 700; letter-spacing: -.02em; }
+.policy p, .policy li { margin-top: 8px; font-size: 17px; line-height: 28px; letter-spacing: -.02em; color: #333d4b; overflow-wrap: anywhere; }
+.policy li { padding-left: 14px; text-indent: -14px; }
+.policy li::before { content: "• "; color: #6b7684; }

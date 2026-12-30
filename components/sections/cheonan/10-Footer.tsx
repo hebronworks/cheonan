@@ -31,11 +31,9 @@ export function Footer() {
             {links.privacy.label}
           </a>
           {" | "}
-          {links.disclaimer.href ? (
-            <a href={links.disclaimer.href} className="underline underline-offset-2">{links.disclaimer.label}</a>
-          ) : (
-            <span className="underline underline-offset-2">{links.disclaimer.label}</span>
-          )}
+          <a href={links.disclaimer.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+            {links.disclaimer.label}
+          </a>
         </p>
         <p className="type-footer-text">{site.copyright}</p>
       </div>
@@ -43,10 +41,6 @@ export function Footer() {
       <div>
         <p className="type-footer-heading text-white">{contact.title}</p>
         <p className="type-footer-text mt-[var(--sp-12)]">{contact.hours}</p>
-        <p className="type-footer-text">
-          {contact.emailLabel}{" "}
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        </p>
       </div>
     </footer>
   );

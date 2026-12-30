@@ -141,16 +141,15 @@ export const reasons = {
 
 /* ───────── 09 Closing · 마무리 문구 ───────── */
 export const closing = {
-  together: {
-    pre: ["최고의 전문성을 가지고 의뢰인과 함께 하겠습니다."] as Line[],
-    title: ["저희와 함께하세요."] as Line[],
-  },
-  message: ["의뢰인과 함께", "반드시 기쁨의 순간을 맞이하겠습니다."] as Line[],
+  message: ["최고의 전문성으로", "의뢰인과 함께 하겠습니다."] as Line[],
+  /** 메시지 아래 서명 */
+  sign: `${firm.office} 배상`,
 };
 
 /* ───────── 상담 폼 문구 (04·08 공통) ───────── */
 export const form = {
-  consent: { label: "개인정보 처리방침에 동의합니다.", detailLabel: "[자세히 보기]" },
+  /** link 부분에 밑줄과 처리방침 링크가 걸린다 */
+  consent: { link: "개인정보 처리방침", rest: "에 동의합니다." },
   fields: {
     name: { label: "성함", placeholder: "성함을 입력해주세요", required: true },
     phone: { label: "연락처", placeholder: "연락처를 입력해주세요", required: true },
@@ -168,11 +167,11 @@ export const form = {
   },
   errors: {
     not_configured:
-      "현재 온라인 접수가 연결되지 않았습니다. 입력하신 내용은 전송되지 않았습니다. 이메일로 문의해 주세요.",
+      "현재 온라인 접수가 연결되지 않았습니다. 입력하신 내용은 전송되지 않았습니다.",
     rate_limited: "짧은 시간에 요청이 많았습니다. 잠시 후 다시 시도해 주세요.",
     duplicate: "같은 내용이 방금 접수되었습니다. 잠시 후 다시 시도해 주세요.",
     too_fast: "잠시 후 다시 제출해 주세요.",
-    upstream: "전송에 실패했습니다. 잠시 후 다시 시도하시거나 이메일로 문의해 주세요.",
+    upstream: "전송에 실패했습니다. 잠시 후 다시 시도해 주세요.",
     network: "네트워크 오류로 전송하지 못했습니다. 연결 상태를 확인해 주세요.",
     fallback: "입력 내용을 확인해 주세요.",
   } as Record<string, string>,

@@ -106,23 +106,17 @@ export function ClassicPage() {
 
         <Consult id="form-bottom" />
 
-        <section className="c-section">
-          <p className="c-pre"><Lines lines={closing.together.pre} /></p>
-          <h2><Lines lines={closing.together.title} /></h2>
-        </section>
-
-        <section className="c-closing"><p><Lines lines={closing.message} /></p></section>
+        <section className="c-closing"><p><Lines lines={closing.message} /></p><p className="c-sign">{closing.sign}</p></section>
 
         <footer className="c-footer">
           <strong>{site.firmName}</strong>
           <address>{site.businessInfo.map((l) => <span key={l}>{l}</span>)}</address>
           <strong>{site.contact.title}</strong>
           <p>{site.contact.hours}</p>
-          <p>{site.contact.emailLabel} <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
           <p className="c-legal">
             <a href={site.links.privacy.href} target="_blank" rel="noopener noreferrer">{site.links.privacy.label}</a>
             {" | "}
-            {site.links.disclaimer.href ? <a href={site.links.disclaimer.href}>{site.links.disclaimer.label}</a> : site.links.disclaimer.label}
+            <a href={site.links.disclaimer.href} target="_blank" rel="noopener noreferrer">{site.links.disclaimer.label}</a>
             <br />{site.copyright}
           </p>
         </footer>
