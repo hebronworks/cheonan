@@ -57,6 +57,12 @@
 .c-hero-profile li::before { content: "• "; color: #f0cd90; }
 .c-hero-profile li { font-size: clamp(16px, 4.5vw, 20px); line-height: 1.5; font-weight: 500; letter-spacing: -.04em; }
 
+/* 스타일 5 첫 화면: 사무실 사진 아래 명패, 흰 바탕에 검은 글씨 */
+.c-office { padding: 0 20px 64px; }
+.c-office-photo { position: relative; aspect-ratio: 1 / .86; margin: 0 -20px; overflow: hidden; }
+.c-office-photo img { position: absolute; top: 0; left: -28%; width: 150%; max-width: none; height: auto; margin-top: -96%; }
+.c-office h1 { margin-top: 32px; font-family: var(--serif); font-size: clamp(27px, 8.2vw, 38px); line-height: 1.45; font-weight: 700; letter-spacing: -.04em; }
+
 .c-areas { display: grid; grid-template-columns: 1fr 1fr; margin-top: 28px; border: 2px solid var(--wood); background: var(--rule); gap: 1px; }
 .c-areas li { padding: 20px 8px; background: #fff; font-size: 25px; line-height: 1.4; font-weight: 700; }
 

@@ -9,6 +9,7 @@
 | hero-park-sangwoo-office.png ✅ | 02 첫 화면 대표 사진 (원본 864×1413) | content/attorneys.ts → parkSangwoo.hero.photo |
 | attorney-park-sangwoo.png ✅ | 06 박상우 프로필 (원본 800×1120, 배경 투명) | content/attorneys.ts → parkSangwoo.portrait |
 | attorney-park-seungsoo.png ✅ | 06 박승수 프로필 (원본 799×1198, 배경 투명) | content/attorneys.ts → parkSeungsoo.portrait |
+| hero-park-sangwoo-desk.webp ✅ | 스타일 5 첫 화면 (운영자 제공 4_1) | content/attorneys.ts → parkSangwoo.hero.deskPhoto |
 | hero-park-sangwoo-studio.webp ✅ | 스타일 2~4 첫 화면·박상우 소개 (운영자 제공 7_1) | content/attorneys.ts → parkSangwoo.hero.bannerPhoto |
 | profile-park-seungsoo-studio.webp ✅ | 스타일 2~4 박승수 소개 (운영자 제공 6_1) | content/attorneys.ts → parkSeungsoo.photo |
 | case-001.jpg … | 05 사례 카드 | content/cheonan.ts → caseResults.cases |
