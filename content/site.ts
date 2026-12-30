@@ -22,8 +22,8 @@ export const site = {
   /** 운영 도메인 */
   url: "https://pswlaw.kr",
 
-  /** 네이버·구글 검색 노출. 광고 문구("최고" 등)를 변호사가 확인한 뒤 true 로 바꾼다 */
-  searchOpen: false as boolean,
+  /** 네이버·구글 검색 노출 (2026-12-30 운영자 요청으로 켬). 다시 막으려면 false */
+  searchOpen: true as boolean,
 
   /**
    * 검색 결과·공유 화면에 나오는 제목과 설명. 페이지에 이미 있는 사실만 쓴다.
