@@ -20,7 +20,7 @@ const AGREE_BY_DEFAULT = true;
 const EMPTY: ConsultInput = { name: "", phone: "", message: "", agree: AGREE_BY_DEFAULT };
 
 /** 처리방침을 보고 돌아왔을 때 입력하던 내용을 되살린다. 이 탭의 메모리에만 두고 저장하지 않는다. */
-const drafts = new Map<string, ConsultInput>();
+const drafts = new Map<string, ConsultInput>();const ENDPOINT = "https://script.google.com/macros/s/AKfycbz9kZ3nSJa7ZaLVD0otoAqfeXFiIZYrQyhiRzV4HFg_rTCPxQqJWTDHv5YccXcqUKVq/exec";
 
 export function ConsultForm({ id }: { id: string }) {
   const uid = useId();
@@ -55,32 +55,18 @@ export function ConsultForm({ id }: { id: string }) {
       document.getElementById(`${uid}-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
-    // GitHub Pages 같은 정적 미리보기에는 접수 서버가 없다 → 전송하지 않고 미연결 안내
-    if (process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1") {
-      setErrorMsg(copy.errors.not_configured);
-      setStatus("error");
-      requestAnimationFrame(() => statusRef.current?.focus());
-      return;
-    }
-    setStatus("sending");
+if (honeypot.current?.value) { setStatus("success"); setValues(EMPTY); return; } setStatus("sending");
     setErrorMsg("");
     try {
-      const res = await fetch("/api/consult", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...values, website: honeypot.current?.value ?? "", startedAt: startedAt.current }),
+      const params = new URLSearchParams(window.location.search); let ip = ""; try { const ipRes = await fetch("https://api.ipify.org?format=json", { signal: AbortSignal.timeout(3000) }); const ipData = await ipRes.json(); ip = ipData.ip || ""; } catch { ip = ""; } await fetch(ENDPOINT, {
+        method: "POST", mode: "no-cors",
+        headers: { "content-type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...values, ip, page: "천안 변호사", style: params.get("style") || "", photo: params.get("photo") || "", gclid: params.get("gclid") || "", utm_source: params.get("utm_source") || "" }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok === true) {
-        setStatus("success");
+      setStatus("success");
         setValues(EMPTY);
         // TODO(운영자 확인): 기존 제출 후 이동 주소(/submit 등)와 전환 이벤트 연결 여부
-      } else {
-        if (data.fields) setErrors(data.fields);
-        setErrorMsg(copy.errors[data.error] ?? copy.errors.fallback);
-        setStatus("error");
-      }
-    } catch {
+} catch {
       setErrorMsg(copy.errors.network);
       setStatus("error");
     }
