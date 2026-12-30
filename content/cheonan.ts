@@ -43,7 +43,7 @@ export const hero = {
 
 /* ───────── 03 PracticeAreas · 형사 분야 ───────── */
 export const practiceAreas = {
-  intro: ["수많은 경험으로", "형사 사건만을 전문적으로 변호합니다."] as Line[],
+  intro: ["수많은 경험으로", "형사 사건을 전문적으로 변호합니다."] as Line[],
   title: "대표적인 형사 분야",
   /** 2칸씩 순서대로 배치. id 는 바꾸지 않는다 */
   items: [
@@ -80,13 +80,28 @@ export const caseResults = {
   /** 흐르는 속도 (1초에 움직이는 px). 클수록 빠름 */
   speed: 40,
   /**
-   * 사례 카드 — 배열 순서대로 오른쪽에서 왼쪽으로 흐른다. 개수 제한 없음.
+   * 사례 카드 — 운영자가 준 Card01~16 문구 그대로. 개수 제한 없음.
+   * 스타일 1: 한 줄로 흐름 / 스타일 2: 앞 절반·뒤 절반이 두 줄로 서로 반대로 흐름(3도 같음) / 스타일 4: 움직이지 않는 표
    * 카드가 적으면 화면을 채울 때까지 자동으로 반복된다.
-   * ⚠ 캡처에서 전체 문구가 보인 카드만 넣었다. 나머지 카드 문구를 받으면 아래처럼 추가.
-   *   { id: "case-002", title: ["사건명"], note: "(세부 죄명)", result: "결과" },
+   * 결과를 두 줄로 나누려면 \n 을 넣는다.
    */
   items: [
-    { id: "case-001", title: ["강제추행 재범"], result: "약식명령(벌금형)" },
+    { id: "case-001", title: ["공중밀집장소추행"], result: "3회약식명령\n(벌금형)" },
+    { id: "case-002", title: ["준강제추행 재범"], result: "집행유예" },
+    { id: "case-003", title: ["강제추행 재범"], result: "약식명령(벌금형)" },
+    { id: "case-004", title: ["공중밀집장소추행"], result: "기소유예" },
+    { id: "case-005", title: ["아청법위반"], note: "(성착취물제작·배포등)", result: "집행유예" },
+    { id: "case-006", title: ["성폭법위반"], note: "(카메라등이용촬영·반포등)", result: "혐의없음" },
+    { id: "case-007", title: ["주거침입"], result: "혐의없음" },
+    { id: "case-008", title: ["특수협박"], result: "기소유예" },
+    { id: "case-009", title: ["준유사강간"], result: "집행유예" },
+    { id: "case-010", title: ["강제추행"], result: "기소유예" },
+    { id: "case-011", title: ["아청법위반"], note: "(강제추행)", result: "일반 강제추행\n기소유예" },
+    { id: "case-012", title: ["강간 등"], result: "무죄" },
+    { id: "case-013", title: ["음주운전 11회 집행유예"], result: "집행유예" },
+    { id: "case-014", title: ["특가법위반(도주치상)", "구속영장 기각"], result: "구속영장 기각" },
+    { id: "case-015", title: ["음주+위험운전치상 벌금"], result: "약식기소\n(벌금형)" },
+    { id: "case-016", title: ["음주운전 항소심", "(1심 징역 2년)"], result: "징역 1년 감경" },
   ] as CaseItem[],
 };
 
@@ -169,6 +184,7 @@ export const styleSwitch = {
   items: [
     { id: "1", name: "스타일 1", note: "기존 페이지" },
     { id: "2", name: "스타일 2", note: "새로운 스타일" },
-    { id: "3", name: "스타일 3", note: "어른들을 위한" },
-  ] as { id: "1" | "2" | "3"; name: string; note: string }[],
+    { id: "3", name: "스타일 3", note: "2와 같고 색만 다름" },
+    { id: "4", name: "스타일 4", note: "어른들을 위한" },
+  ] as { id: "1" | "2" | "3" | "4"; name: string; note: string }[],
 };
