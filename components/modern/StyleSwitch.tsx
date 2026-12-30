@@ -27,6 +27,8 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
     if (!keep.current) return;
     const { index, ratio } = keep.current;
     keep.current = null;
+    // 맨 위에서 바꿨으면 새 스타일도 맨 위부터 (배너가 헤더 밑으로 들어가지 않게)
+    if (index === 0 && ratio === 0) return scrollTo({ top: 0, behavior: "instant" });
     const el = sections()[index];
     if (el) scrollTo({ top: scrollY + el.getBoundingClientRect().top - 64 + el.offsetHeight * ratio, behavior: "instant" });
   }, [style]);
@@ -36,7 +38,7 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
     const all = sections();
     const index = Math.max(0, all.findLastIndex((el) => el.getBoundingClientRect().top <= 65));
     const { top, height } = all[index].getBoundingClientRect();
-    keep.current = { index, ratio: Math.max(0, 64 - top) / height };
+    keep.current = { index, ratio: scrollY < 80 ? 0 : Math.max(0, 64 - top) / height };
     const url = new URL(location.href);
     url.searchParams.set("style", next);
     history.replaceState(history.state, "", url);
