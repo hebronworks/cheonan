@@ -2,30 +2,31 @@
 
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PhotoContext, type PhotoId } from "@/components/ui/HeroPhoto";
-import { photoSwitch, styleSwitch as copy } from "@/content/cheonan";
+import { SHOW_COMPARE, photoSwitch, styleSwitch as copy } from "@/content/cheonan";
+import { MAIN_STYLE, type Style, stylePath, styleFromUrl } from "@/lib/style";
+import { restoreScroll } from "@/lib/submitScroll";
 import { markVisited } from "@/lib/visited";
 
-type Style = "1" | "2" | "3" | "4" | "5";
 const sections = () => [...document.querySelectorAll<HTMLElement>("main > section, main footer")];
 
 /**
- * 시안 비교용. 넓은 화면에서는 500px 열 옆 버튼으로 바꾸고, 휴대폰에서는 주소 뒤에 ?style=2&photo=3 처럼 붙여 본다.
+ * 시안 비교용. 넓은 화면에서는 500px 열 옆 버튼으로 바꾸고, 휴대폰에서는 주소 /2?photo=3 처럼 연다.
  * 스타일을 정하면 이 컴포넌트를 지우고 app/cheonan/page.tsx 에서 고른 쪽만 남기면 된다.
  */
-export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
-  const [style, setStyle] = useState<Style>("1");
+export function StyleSwitch({ pages, initial = MAIN_STYLE }: { pages: Record<Style, ReactNode>; initial?: Style }) {
+  const [style, setStyle] = useState<Style>(initial);
   const [photo, setPhoto] = useState<PhotoId>("1");
   const keep = useRef<{ index: number; ratio: number } | null>(null);
 
   useLayoutEffect(() => {
-    const query = new URLSearchParams(location.search);
-    const asked = query.get("style");
-    const askedPhoto = query.get("photo");
-    if (askedPhoto === "2" || askedPhoto === "3") setPhoto(askedPhoto);
-    if (asked === "2" || asked === "3" || asked === "4" || asked === "5") setStyle(asked);
+    const askedPhoto = new URLSearchParams(location.search).get("photo");
+    if (SHOW_COMPARE && (askedPhoto === "2" || askedPhoto === "3")) setPhoto(askedPhoto);
+    const asked = styleFromUrl();
+    if (asked) setStyle(asked);
   }, []);
 
   useEffect(markVisited, []);
+  useEffect(restoreScroll, []);
 
   // 바꾸기 전에 보던 섹션을 그대로 보여 준다
   useLayoutEffect(() => {
@@ -49,7 +50,9 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
     const { top, height } = all[index].getBoundingClientRect();
     keep.current = { index, ratio: scrollY < 80 ? 0 : Math.max(0, 64 - top) / height };
     const url = new URL(location.href);
-    url.searchParams.set("style", next);
+    url.pathname = stylePath(next);
+    url.searchParams.delete("style");
+    url.hash = "";
     history.replaceState(history.state, "", url);
     setStyle(next);
   }
@@ -65,7 +68,7 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
   return (
     <PhotoContext value={photo}>
       <div key={style} data-photo={photo}>{pages[style]}</div>
-      <aside className="switch" aria-label={copy.title}>
+      {SHOW_COMPARE && <aside className="switch" aria-label={copy.title}>
         <p>{copy.title}</p>
         {copy.items.map((s) => (
           <button key={s.id} type="button" aria-pressed={style === s.id} onClick={() => choose(s.id)}>
@@ -83,7 +86,7 @@ export function StyleSwitch({ pages }: { pages: Record<Style, ReactNode> }) {
             </button>
           ))}
         </div>
-      </aside>
+      </aside>}
     </PhotoContext>
   );
 }

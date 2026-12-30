@@ -181,10 +181,13 @@ export const form = {
 export const submitDone = {
   title: "문의 완료",
   message: ["문의가 제출되었습니다.", "감사합니다."] as Line[],
-  back: "홈으로 돌아가기",
+  back: "이전으로 돌아가기",
 };
 
-/* ───────── 스타일 비교 버튼 (넓은 화면에서만 보임, 스타일이 정해지면 삭제) ───────── */
+/* ───────── 스타일·사진 비교 버튼 (넓은 화면에서만 보임) ───────── */
+/** 비교 버튼을 다시 보이려면 true. false 면 첫 화면 사진도 기존 사진으로 고정된다 */
+export const SHOW_COMPARE = false;
+
 export const styleSwitch = {
   title: "스타일 비교",
   items: [

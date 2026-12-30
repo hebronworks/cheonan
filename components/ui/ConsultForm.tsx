@@ -5,6 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { validate, LIMITS, type ConsultInput, type FieldErrors } from "@/lib/consult";
 import { form as copy } from "@/content/cheonan";
 import { site } from "@/content/site";
+import { MAIN_STYLE, styleFromUrl } from "@/lib/style";
+import { clearScroll, saveScroll } from "@/lib/submitScroll";
 import { Lines } from "./Lines";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -53,7 +55,7 @@ export function ConsultForm({ id }: { id: string }) {
   useEffect(() => {
     startedAt.current = Date.now();
     // 완료 화면에서 뒤로 왔을 때 '전송 중'으로 멈춰 있지 않게 한다
-    const onShow = (e: PageTransitionEvent) => { if (e.persisted) setStatus("idle"); };
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) { setStatus("idle"); clearScroll(); } };
     addEventListener("pageshow", onShow);
     return () => removeEventListener("pageshow", onShow);
   }, []);
@@ -101,11 +103,12 @@ export function ConsultForm({ id }: { id: string }) {
         headers: { "content-type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           ...values, ip, page: "천안 변호사",
-          style: from("style"), photo: from("photo"), gclid: from("gclid"), utm_source: from("utm_source"),
+          style: styleFromUrl() ?? MAIN_STYLE, photo: from("photo"), gclid: from("gclid"), utm_source: from("utm_source"),
         }),
         signal: AbortSignal.timeout(15000),
       });
       setValues(EMPTY);
+      saveScroll();
       location.assign(DONE_URL);
       return;
     } catch {

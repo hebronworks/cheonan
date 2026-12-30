@@ -1,6 +1,7 @@
 # GitHub Pages 미리보기 자동 배포
-# main 에 반영될 때마다 https://hebronworks.github.io/cheonan/ 을 갱신한다.
-# 정적 미리보기라 상담 폼은 '미연결' 안내만 표시되고, 검색 엔진에는 노출하지 않는다(noindex).
+# main 에 반영될 때마다 https://hebronworks.github.io/cheonan/ (도메인 연결 후 https://pswlaw.kr/) 을 갱신한다.
+# 저장소 Settings > Pages 에서 도메인을 연결하거나 바꾼 뒤에는 이 작업을 한 번 다시 실행한다.
+# 스타일을 비교하는 동안에는 검색 엔진에 노출하지 않는다(noindex).
 name: GitHub Pages 미리보기
 
 on:
@@ -27,12 +28,15 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # 연결된 도메인에 따라 주소 앞부분이 자동으로 정해진다: github.io 는 /cheonan, 도메인(pswlaw.kr)은 빈 값
+      - id: pages
+        uses: actions/configure-pages@v5
       # 정적 사이트에는 서버가 없으므로 상담 API 는 빌드에서 제외한다
       - run: rm -rf app/api
       - run: npm run build
         env:
           GITHUB_PAGES: "true"
-          NEXT_PUBLIC_BASE_PATH: /cheonan
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_STATIC_PREVIEW: "1"
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
