@@ -181,4 +181,5 @@
   .modern *, .modern *::before { animation: none !important; transition: none !important; }
   .modern .reveal { transform: none; }
   .t-ticker { overflow-x: auto; }
+  .t-ticker ul { animation: none !important; }
 }

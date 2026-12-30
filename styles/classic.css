@@ -77,11 +77,16 @@
 .c-form .text-required { color: #c4161c; }
 .c-form p.text-required { font-size: 18px; font-weight: 600; line-height: 1.5; }
 
-.c-cases { margin-top: 28px; border-top: 3px solid var(--wood); }
-.c-cases li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 4px; border-bottom: 1px solid var(--rule); }
-.c-cases span { display: block; font-size: clamp(18px, 5vw, 21px); line-height: 1.4; letter-spacing: -.04em; text-align: left; }
-.c-cases small { display: block; font-size: clamp(15px, 4.2vw, 17px); letter-spacing: -.05em; }
-.c-cases strong { flex: none; font-family: var(--serif); font-size: clamp(18px, 5.4vw, 24px); line-height: 1.35; text-align: right; white-space: pre; font-weight: 700; letter-spacing: -.03em; color: var(--wood); }
+
+/* 사례: 스타일 2·3과 같은 두 줄 카드. 글씨는 더 크고 천천히 흐른다 */
+.c-cases { --on-dim: #ecd9c6; overflow: hidden; background: var(--wood); color: #fff; }
+.c-cases .c-pre { color: #f0cd90; }
+.c-cases .t-ticker { margin: 32px -20px 0; text-align: left; }
+.c-cases .t-ticker li { padding: 22px 24px; border-radius: 6px; background: rgb(255 255 255 / .1); }
+.c-cases .t-ticker span { font-size: 19px; line-height: 28px; }
+.c-cases .t-ticker small { font-size: 17px; }
+.c-cases .t-ticker strong { font-family: var(--serif); font-size: 26px; line-height: 38px; }
+.c-cases :focus-visible { outline-color: #fff; }
 
 .c-people { display: flex; flex-direction: column; gap: 40px; }
 .c-people > :not(:has(h2)) .c-photo { margin-top: 0; }

@@ -6,17 +6,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ConsultForm } from "@/components/ui/ConsultForm";
-import { Lines, linesToText } from "@/components/ui/Lines";
+import { Lines } from "@/components/ui/Lines";
 import { Reveal } from "@/components/ui/Reveal";
 import { attorneys, caseResults, closing, consultation, hero, practiceAreas, reasons } from "@/content/cheonan";
 import type { Person } from "@/content/attorneys";
 import { site } from "@/content/site";
+import { CaseTicker } from "./CaseTicker";
 import { ModernHeader } from "./ModernHeader";
 
 const asset = (src: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${src}`;
-
-/** 두 줄로 적은 결과를 한 줄로 */
-const oneLine = (s: string) => s.replace(/\n\(/g, "(").replace(/\n/g, " ");
 
 function Consult({ id }: { id: string }) {
   return (
@@ -49,9 +47,6 @@ function Profile({ person }: { person: Person }) {
 }
 
 export function ModernPage({ theme }: { theme?: "old" }) {
-  // 앞 절반은 왼쪽으로, 뒤 절반은 오른쪽으로 흐른다
-  const half = Math.ceil(caseResults.items.length / 2);
-  const rows = [caseResults.items.slice(0, half), caseResults.items.slice(half)].filter((r) => r.length);
   return (
     <div className={`modern ${theme === "old" ? "modern-old" : ""} app-column`} id="top">
       <ModernHeader />
@@ -91,27 +86,7 @@ export function ModernPage({ theme }: { theme?: "old" }) {
             <p className="t-eyebrow"><Lines lines={caseResults.pre} /></p>
             <h2 id="cases-title"><Lines lines={caseResults.title} /></h2>
           </Reveal>
-          <div className="t-ticker" role="region" aria-label={linesToText(caseResults.title)} tabIndex={0}>
-            {rows.map((cards, r) => {
-              const fill = Math.max(1, Math.ceil(3 / cards.length)); // 카드가 적어도 화면을 채운다
-              const group = Array.from({ length: fill }, () => cards).flat();
-              return (
-                <div key={r} className="t-ticker-row">
-                  {[0, 1].map((copy) => (
-                    <ul key={copy} aria-hidden={copy > 0 || undefined}
-                      style={{ animationDuration: `${(group.length * 222) / caseResults.speed}s` }}>
-                      {group.map((c, i) => (
-                        <li key={i} aria-hidden={i >= cards.length || undefined}>
-                          <span>{c.title.join(" ")}{c.note && <small>{c.note}</small>}</span>
-                          <strong>{oneLine(c.result)}</strong>
-                        </li>
-                      ))}
-                    </ul>
-                  ))}
-                </div>
-              );
-            })}
-          </div>
+          <CaseTicker />
         </section>
 
         <section className="t-section t-people">
