@@ -7,6 +7,7 @@ import { form as copy } from "@/content/cheonan";
 import { site } from "@/content/site";
 import { MAIN_STYLE, styleFromUrl } from "@/lib/style";
 import { clearScroll, saveScroll } from "@/lib/submitScroll";
+import { prepareTurnstile, renewToken, takeToken } from "@/lib/turnstile";
 import { Lines } from "./Lines";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -39,6 +40,28 @@ async function getIp(): Promise<string> {
     return (await res.json()).ip || "";
   } catch {
     return "";
+  }
+}
+
+/**
+ * 앱스 스크립트로 보내고 시트에 저장됐는지 돌려준다.
+ * 응답을 읽지 못하는 환경이면 읽지 않는 방식으로 한 번 더 보낸다. 같은 문의는 스크립트가 10분 동안 한 번만 저장한다.
+ */
+async function send(body: string): Promise<boolean> {
+  const post = (mode: RequestMode) => fetch(ENDPOINT, {
+    method: "POST",
+    mode,
+    headers: { "content-type": "text/plain;charset=utf-8" },
+    body,
+    signal: AbortSignal.timeout(20000),
+  });
+  try {
+    const res = await post("cors");
+    return (await res.json()).ok === true;
+  } catch (e) {
+    if (e instanceof DOMException) throw e; // 시간 초과
+    await post("no-cors");
+    return true;
   }
 }
 
@@ -95,23 +118,24 @@ export function ConsultForm({ id }: { id: string }) {
     try {
       const params = new URLSearchParams(location.search);
       const from = (key: string) => params.get(key) ?? "";
-      const ip = await getIp();
-      // no-cors 라 응답을 읽지 못한다. 전송이 끝난 것까지만 알 수 있고, 시트에 적혔는지는 알 수 없다
-      await fetch(ENDPOINT, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "content-type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          ...values, ip, page: "천안 변호사",
-          style: styleFromUrl() ?? MAIN_STYLE, photo: from("photo"), gclid: from("gclid"), utm_source: from("utm_source"),
-        }),
-        signal: AbortSignal.timeout(15000),
-      });
+      const [ip, token] = await Promise.all([getIp(), takeToken()]);
+      const saved = await send(JSON.stringify({
+        ...values, token, ip, page: "천안 변호사",
+        style: styleFromUrl() ?? MAIN_STYLE, photo: from("photo"), gclid: from("gclid"), utm_source: from("utm_source"),
+      }));
+      renewToken();
+      if (!saved) {
+        setErrorMsg(copy.errors.upstream);
+        setStatus("error");
+        requestAnimationFrame(() => statusRef.current?.focus());
+        return;
+      }
       setValues(EMPTY);
       saveScroll();
       location.assign(DONE_URL);
       return;
     } catch {
+      renewToken();
       setErrorMsg(copy.errors.network);
       setStatus("error");
     }
@@ -141,7 +165,7 @@ export function ConsultForm({ id }: { id: string }) {
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate aria-busy={status === "sending"} className="flex flex-col">
+    <form onSubmit={onSubmit} onFocus={prepareTurnstile} noValidate aria-busy={status === "sending"} className="flex flex-col">
       {/* 허니팟: 보조기기와 화면에서 숨김 */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
