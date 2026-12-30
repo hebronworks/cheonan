@@ -88,8 +88,8 @@ export const parkSeungsoo = {
   id: "park-seungsoo",
   name: "박승수",
   displayName: "박 승 수",
-  role: "협력 변호사",
-  // 소속 제목(affiliation) 없이 앞사람 바로 아래에 붙인다
+  role: "변호사",
+  affiliation: "협력 변호사", // 사진 위 제목
   affiliationStyle: "partner",
   portrait: {
     src: "/images/cheonan/attorney-park-seungsoo.png", // 원본 799×1198

@@ -40,8 +40,7 @@ function Profile({ person }: { person: Person }) {
           {person.photo.src && <Image src={asset(person.photo.src)} alt={person.photo.alt} width={w} height={h} sizes="540px" style={person.photoCrop} />}
         </div>
         <div className="t-bio">
-          {person.role && <p>{person.role}</p>}
-          <h3>{person.name}</h3>
+          <h3>{person.name}{person.role && <span> {person.role}</span>}</h3>
           <ul>{person.careers.map((c) => <li key={c}>{c}</li>)}</ul>
         </div>
       </Reveal>
