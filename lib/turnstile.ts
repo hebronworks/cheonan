@@ -3,8 +3,8 @@
 // 비밀 키는 앱스 스크립트의 스크립트 속성에만 있다. 여기 있는 사이트 키는 공개용이다.
 const SITE_KEY = "0x4AAAAAAHJCo4hwlgvmisEm";
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-/** 제출할 때 통과증을 기다리는 최대 시간. 넘으면 통과증 없이 보낸다 (시트의 '스팸 의심' 탭으로 간다) */
-const WAIT_MS = 6000;
+/** 제출할 때 통과증을 기다리는 최대 시간. 넘으면 통과증 없이 사유와 함께 보낸다 */
+const WAIT_MS = 8000;
 
 type Turnstile = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string;
@@ -15,6 +15,8 @@ const api = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
 let started = false;
 let widget: string | undefined;
 let token = "";
+/** 통과증을 못 받은 이유. 시트에 남겨 원인을 찾을 때 쓴다 (개인정보 없음) */
+let problem = "";
 let waiting: ((token: string) => void)[] = [];
 
 function settle(value: string) {
@@ -34,13 +36,14 @@ export function prepareTurnstile() {
     const box = document.body.appendChild(document.createElement("div"));
     widget = api()?.render(box, {
       sitekey: SITE_KEY,
-      callback: settle,
+      callback: (value: string) => { problem = ""; settle(value); },
+      "retry-interval": 1500,
       "expired-callback": () => { token = ""; },
-      "error-callback": () => { token = ""; return true; }, // 자동으로 다시 시도한다
+      "error-callback": (code: unknown) => { token = ""; problem = `오류 ${code}`; return true; }, // 자동으로 다시 시도한다
     });
   };
   // 광고 차단 등으로 못 불러오면 다음 제출 때 다시 시도한다
-  script.onerror = () => { script.remove(); started = false; settle(""); };
+  script.onerror = () => { script.remove(); started = false; problem = "불러오기 실패"; settle(""); };
   document.head.appendChild(script);
 }
 
@@ -54,6 +57,9 @@ export async function takeToken(): Promise<string> {
   token = "";
   return value;
 }
+
+/** 통과증을 못 받았을 때의 이유 */
+export const tokenProblem = () => problem || "시간 초과";
 
 /** 제출이 끝났거나 실패했을 때 다음 제출용 통과증을 새로 받는다 */
 export function renewToken() {

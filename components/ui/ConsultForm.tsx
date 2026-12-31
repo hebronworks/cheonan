@@ -7,7 +7,7 @@ import { form as copy } from "@/content/cheonan";
 import { site } from "@/content/site";
 import { MAIN_STYLE, styleFromUrl } from "@/lib/style";
 import { clearScroll, saveScroll } from "@/lib/submitScroll";
-import { prepareTurnstile, renewToken, takeToken } from "@/lib/turnstile";
+import { prepareTurnstile, renewToken, takeToken, tokenProblem } from "@/lib/turnstile";
 import { Lines } from "./Lines";
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -120,7 +120,7 @@ export function ConsultForm({ id }: { id: string }) {
       const from = (key: string) => params.get(key) ?? "";
       const [ip, token] = await Promise.all([getIp(), takeToken()]);
       const saved = await send(JSON.stringify({
-        ...values, token, ip, page: "천안 변호사",
+        ...values, token, botError: token ? "" : tokenProblem(), ip, page: "천안 변호사",
         style: styleFromUrl() ?? MAIN_STYLE, photo: from("photo"), gclid: from("gclid"), utm_source: from("utm_source"),
       }));
       renewToken();
