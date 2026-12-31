@@ -25,7 +25,7 @@ export function validate(input: ConsultInput): FieldErrors {
 
   const digits = normalizePhone(input.phone);
   if (!digits) e.phone = m.phoneRequired;
-  else if (digits.length < 9 || digits.length > 11 || !digits.startsWith("0")) e.phone = m.phoneInvalid;
+  else if (digits.length < 9 || digits.length > 11 || !digits.startsWith("0") || /(\d)\1{6,}/.test(digits)) e.phone = m.phoneInvalid;
 
   if (input.message.length > LIMITS.message) e.message = m.messageTooLong;
   if (!input.agree) e.agree = m.agreeRequired;
