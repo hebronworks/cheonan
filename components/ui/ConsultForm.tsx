@@ -26,7 +26,7 @@ const EMPTY: ConsultInput = { name: "", phone: "", message: "", agree: AGREE_BY_
 const drafts = new Map<string, ConsultInput>();
 
 /** 접수 시트에 연결된 구글 앱스 스크립트 주소 */
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbz9kZ3nSJa7ZaLVD0otoAqfeXFiIZYrQyhiRzV4HFg_rTCPxQqJWTDHv5YccXcqUKVq/exec";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbw9empd02maUi3hUq2baTOqbMDiYX5lPfB65pmgXpp8PVwj03_Jr8pOe0sIaoWpL0LxcA/exec?site=cheonan";
 
 /** 접수 후 이동하는 완료 화면. 광고·분석 도구의 페이지 조회로 전환을 셀 수 있게 새로 불러온다 */
 const DONE_URL = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/submit${process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1" ? "/" : ""}`;
